@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000021,Bikash,,Poudel,+977-9845825112,,2000-02-26,10-09-73-96706,Lalitpur,BR034,UPSERT,2026-11-18T13:12:01Z

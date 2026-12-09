@@ -1,0 +1,4 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000211,Bishal Ghimire,984-6058222,bishal.ghimire512@gmail.com,,MIN,Kathmandu,UPSERT,2026-11-19T10:01:38Z
+W000316,Hari Limbu,9806923193,hari.limbu767@outlook.com,1996-09-03,FULL,Pokhara,UPSERT,2026-11-19T10:02:50Z
+W000080,Sarita Maya Bhattarai,+977-9860834876,sarita.bhattarai54@yahoo.com,1982-10-20,FULL,Lalitpur,UPSERT,2026-11-20T11:51:18Z

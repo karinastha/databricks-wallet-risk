@@ -1,0 +1,5 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000074,Sushila Lama,976-1126310,sushila.lama384@yahoo.com,,MIN,Butwal,UPSERT,2026-11-07T01:31:15Z
+W000148,Binod Gurung,9849375061,binod.gurung426@hotmail.com,1990-01-15,FULL,Birgunj,UPSERT,2026-11-07T14:15:00Z
+W000361,Sunil Bhattarai,9824811072,sunil.bhattarai835@yahoo.com,1971-05-01,FULL,Lalitpur,UPSERT,2026-11-07T14:17:34Z
+W000428,Sabina Shahi,986-4752443,sabina.shahi327@outlook.com,1968-04-18,FULL,Pokhara,UPSERT,2026-11-08T11:48:53Z

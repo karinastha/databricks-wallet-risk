@@ -1,0 +1,3 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000100,Srijana Lama,+977-9848062973,,,MIN,Nepalgunj,UPSERT,2026-11-20T13:29:22Z
+W000193,sapana dahal,9779854002586,sapana.dahal138@outlook.com,1981-10-19,FULL,Butwal,UPSERT,2026-11-20T03:29:02Z

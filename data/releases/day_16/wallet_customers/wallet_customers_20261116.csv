@@ -1,0 +1,7 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000324,Krishna Kumar Bhattarai,9826511121,,2004-04-17,FULL,Kathmandu,UPSERT,2026-11-15T14:20:09Z
+W000332,Gopal Tamang,974-6213902,gopal.tamang2@hotmail.com,2004-03-20,FULL,Kathmandu,UPSERT,2026-11-15T09:37:48Z
+W000127,Rajesh Kumar Limbu,+977 976 836 7799,,1974-03-16,FULL,Butwal,UPSERT,2026-11-16T09:36:53Z
+W000310,sita bhattarai,9828621722,sita.bhattarai920@yahoo.com,1994-08-16,FULL,Pokhara,UPSERT,2026-11-16T07:53:05Z
+W000105,Sita Bhattarai,9858825812,sita.bhattarai537@outlook.com,1988-03-22,FULL,Kathmandu,UPSERT,2026-11-16T01:29:41Z
+W000214,Gopal Maharjan,9800971500,gopal.maharjan716@hotmail.com,2003-11-21,FULL,Pokhara,UPSERT,2026-11-16T12:51:51Z

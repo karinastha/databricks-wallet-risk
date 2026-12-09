@@ -1,0 +1,7 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000145,Sunil Magar,+977 982 370 5235,sunil.magar121@outlook.com,,MIN,Lalitpur,UPSERT,2026-11-03T05:01:21Z
+W000185,Sanjay Basnet,+977 986 584 3985,,,MIN,Kathmandu,UPSERT,2026-11-03T03:37:32Z
+W000317,Dipak Sharma,9854876342,dipak.sharma56@hotmail.com,1973-11-26,FULL,Kathmandu,UPSERT,2026-11-03T03:45:21Z
+W000131,Srijana Shrestha,982-5344047,srijana.shrestha621@yahoo.com,1983-08-17,FULL,Kathmandu,UPSERT,2026-11-04T11:03:26Z
+W000243,Krishna Sharma,+977-9748272543,krishna.sharma430@yahoo.com,1962-01-13,FULL,Bharatpur,UPSERT,2026-11-04T13:36:15Z
+W000276,Ram Bista,9800156104,ram.bista486@yahoo.com,1990-07-04,FULL,Kathmandu,UPSERT,2026-11-04T15:27:55Z

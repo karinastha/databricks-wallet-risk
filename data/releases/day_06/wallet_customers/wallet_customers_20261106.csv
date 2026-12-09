@@ -1,0 +1,6 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000085,Nabin Maharjan,985-8564488,nabin.maharjan342@yahoo.com,,MIN,Pokhara,UPSERT,2026-11-05T14:47:06Z
+W000117,Bimala Ghimire,+977-9803303044,,,MIN,Kathmandu,UPSERT,2026-11-05T16:42:04Z
+W000179,Kiran Shahi,9745528792,kiran.shahi406@outlook.com,,MIN,Kathmandu,UPSERT,2026-11-05T11:19:46Z
+W000250,anjali limbu,9807990355,anjali.limbu989@hotmail.com,1965-07-27,FULL,Kathmandu,UPSERT,2026-11-05T05:17:30Z
+W000157,Bishal Prasad Sharma,985-8986473,,2003-02-15,FULL,Kathmandu,UPSERT,2026-11-06T04:32:21Z

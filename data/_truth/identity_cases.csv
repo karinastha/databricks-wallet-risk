@@ -1,0 +1,27 @@
+case,source_key,other_true_person_id,expected
+FAMILY_SHARED_PHONE,WALLET:W000032,T0233,NOT merged with partner (REVIEW or no match)
+FAMILY_SHARED_PHONE,WALLET:W000112,T0376,NOT merged with partner (REVIEW or no match)
+WRONG_MATCH_DEMO,WALLET:W000164,T0147,"AUTO-merged with son (shared phone+email, MIN wallet has no DOB) -> reject in review"
+FAMILY_SHARED_PHONE,WALLET:W000264,T0381,NOT merged with partner (REVIEW or no match)
+FAMILY_SHARED_PHONE,WALLET:W000362,T0387,NOT merged with partner (REVIEW or no match)
+C_OOO,WALLET:W000086,,2 new versions in event order; current email=updated.796@gmail.com city=Pokhara
+C_NOOP,WALLET:W000028,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000053,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000072,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000105,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000121,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000122,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000123,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000171,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000176,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000207,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000214,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000225,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000231,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000309,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000311,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000352,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000384,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000390,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000410,,still exactly 1 SCD2 version
+C_NOOP,WALLET:W000434,,still exactly 1 SCD2 version

@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000277,Sapana,Maya,Limbu,+977-9815957741,,2003-09-06,40-06-76-73896,Bhaktapur,BR005,UPSERT,2026-11-17T11:20:50Z

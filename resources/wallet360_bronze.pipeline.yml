@@ -1,0 +1,14 @@
+# Bronze: Auto Loader (read_files) into streaming tables, everything kept as received.
+resources:
+  pipelines:
+    wallet360_bronze:
+      name: wallet360_bronze_${var.env}
+      catalog: ${var.catalog}
+      schema: ${var.bronze_schema}
+      serverless: true
+      root_path: ../src
+      configuration:
+        catalog: ${var.catalog}
+      libraries:
+        - glob:
+            include: ../src/transformations/bronze/**

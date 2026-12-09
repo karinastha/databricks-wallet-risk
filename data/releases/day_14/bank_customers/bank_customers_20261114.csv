@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000064,Laxmi,,KC,9768840487,laxmi.kc114@outlook.com,1975-09-04,25-05-61-38903,Dharan,BR030,UPSERT,2026-11-14T02:06:54Z

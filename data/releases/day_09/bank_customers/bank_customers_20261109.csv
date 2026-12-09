@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000175,Nabin,,Shrestha,9746249378,nabin.shrestha944@yahoo.com,1971-12-09,57-08-62-86122,Dharan,BR039,UPSERT,2026-11-09T12:34:35Z

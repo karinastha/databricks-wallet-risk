@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000009,Sarita,,Bista,9816812810,sarita.bista389@yahoo.com,1970-04-14,27-09-60-49829,Nepalgunj,BR027,UPSERT,2026-11-28T01:07:18Z

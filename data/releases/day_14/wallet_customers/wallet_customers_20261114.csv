@@ -1,0 +1,7 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000118,Laxmi Maya Tamang,+977 976 147 2884,,,MIN,Kathmandu,UPSERT,2026-11-13T13:30:06Z
+W000236,rajesh adhikari,9843681115,,,MIN,Biratnagar,UPSERT,2026-11-13T12:40:05Z
+W000245,Anil Maharjan,9847236404,anil.maharjan629@hotmail.com,,MIN,Kathmandu,UPSERT,2026-11-13T09:02:22Z
+W000251,Ramesh Joshi,9762900427,,2001-03-04,FULL,Bharatpur,UPSERT,2026-11-13T13:23:43Z
+W000169,Suman Joshi,976-9479163,suman.joshi383@hotmail.com,1984-05-26,FULL,Kathmandu,UPSERT,2026-11-14T07:20:16Z
+W000123,Kamala Poudel,9865664316,kamala.poudel965@yahoo.com,,MIN,Biratnagar,UPSERT,2026-11-14T16:52:45Z

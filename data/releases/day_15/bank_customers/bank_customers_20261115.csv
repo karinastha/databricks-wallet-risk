@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000242,Anita,,Gurung,+977-9847952193,,1990-07-13,27-03-77-38818,Lalitpur,BR013,UPSERT,2026-11-15T16:11:42Z

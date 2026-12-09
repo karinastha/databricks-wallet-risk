@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000203,Roshan,,Poudel,9827700708,,2003-05-14,47-05-66-71171,Lalitpur,BR024,UPSERT,2026-11-08T14:51:39Z

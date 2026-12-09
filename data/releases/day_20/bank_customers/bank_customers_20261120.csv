@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000267,Roshan,Prasad,Poudel,+977-9765265911,,1983-02-18,27-06-66-85197,Biratnagar,BR016,UPSERT,2026-11-20T10:35:42Z

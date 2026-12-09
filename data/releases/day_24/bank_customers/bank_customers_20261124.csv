@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000302,Roshan,Kumar,Gurung,+977-9868191918,roshan.gurung333@hotmail.com,1998-04-24,40-02-79-94181,Bharatpur,BR034,UPSERT,2026-11-24T05:48:08Z

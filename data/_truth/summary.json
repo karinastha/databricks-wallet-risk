@@ -1,0 +1,41 @@
+{
+  "seed_persons": 400,
+  "wallets": 434,
+  "bank_cifs": 336,
+  "kyc_records": 288,
+  "bank_links": 274,
+  "transactions": 10433,
+  "event_lines": 21689,
+  "event_period": "2026-11-01 to 2026-11-30",
+  "late_catchup_arrival": "2026-12-01",
+  "demo_wallet_phone_change": "W000045",
+  "demo_wallet_out_of_order_updates": "W000086",
+  "wrong_match_father_wallet": "WALLET:W000164",
+  "planted_flags": {
+    "R01_VELOCITY_BURST": 6,
+    "R02_SIM_SWAP": 4,
+    "R03_STRUCTURING": 4,
+    "R04_REFUND_ABUSE": 5,
+    "R05_MULTI_ACCOUNT": 6,
+    "R06_LIMIT_SPLITTING": 5,
+    "R07_MULE_FAN_IN": 3
+  },
+  "planted_defects": {
+    "D10_OVER_REFUND": 10,
+    "D11_FUTURE_TIMESTAMP": 10,
+    "D11_NON_POSITIVE_AMOUNT": 12,
+    "D11_NULL_WALLET": 12,
+    "D11_REFUND_WITHOUT_REF": 8,
+    "D11_UNKNOWN_EVENT_TYPE": 12,
+    "D12_MALFORMED_JSON": 15,
+    "D1_EXACT_DUPLICATE": 613,
+    "D2_RETRY_DUPLICATE": 101,
+    "D3_OUT_OF_ORDER": 203,
+    "D4_LATE_1_3_DAYS": 509,
+    "D5_VERY_LATE": 17,
+    "D7_UNIT_CONFLICT": 20,
+    "D7_UNKNOWN_UNIT": 20,
+    "D8_ORPHAN_REFUND": 30,
+    "D9_REFUND_BEFORE_PARENT": 22
+  }
+}

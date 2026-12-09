@@ -1,0 +1,7 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000034,Anita Lama,984-4100113,,2001-01-20,FULL,Lalitpur,UPSERT,2026-11-10T10:08:38Z
+W000008,gita shahi,985-6462506,,1982-07-20,FULL,Bhaktapur,UPSERT,2026-11-10T07:54:50Z
+W000136,anjali adhikari,+977 982 804 9765,anjali.adhikari722@hotmail.com,1981-05-23,FULL,Birgunj,UPSERT,2026-11-10T04:01:10Z
+W000151,Sabina Pandey,+977-9845005700,,1970-12-08,FULL,Lalitpur,UPSERT,2026-11-10T10:47:09Z
+W000028,Krishna Prasad Subedi,976-0289293,krishna.subedi729@hotmail.com,1997-04-23,FULL,Lalitpur,UPSERT,2026-11-10T05:50:00Z
+W000352,Bishal Bista,9857547311,,,MIN,Kathmandu,UPSERT,2026-11-10T03:51:06Z

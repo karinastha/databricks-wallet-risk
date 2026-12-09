@@ -1,0 +1,49 @@
+# The daily run. Tasks run one after another, which also respects the Free Edition limits
+# (one active pipeline at a time, at most 5 concurrent job tasks).
+#
+#   release_files -> bronze -> silver -> identity_resolution -> gold -> quality_checks
+#
+# Parameter "release": next (default, one day per run) | N (up to day N) | all
+resources:
+  jobs:
+    wallet360_daily_risk:
+      name: wallet360_daily_risk_${var.env}
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: release
+          default: next
+      schedule:
+        quartz_cron_expression: "0 30 6 * * ?"   # 06:30 Nepal time, before the risk team starts
+        timezone_id: Asia/Kathmandu
+        pause_status: PAUSED                      # dev mode keeps it paused anyway
+      tasks:
+        - task_key: release_files
+          notebook_task:
+            notebook_path: ../src/notebooks/02_release_files.py
+        - task_key: bronze
+          depends_on:
+            - task_key: release_files
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.wallet360_bronze.id}
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.wallet360_silver.id}
+        - task_key: identity_resolution
+          depends_on:
+            - task_key: silver
+          notebook_task:
+            notebook_path: ../src/notebooks/03_identity_resolution.py
+        - task_key: gold
+          depends_on:
+            - task_key: identity_resolution
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.wallet360_gold.id}
+        - task_key: quality_checks
+          depends_on:
+            - task_key: gold
+          notebook_task:
+            notebook_path: ../src/notebooks/04_quality_checks.py

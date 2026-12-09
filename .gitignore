@@ -1,0 +1,16 @@
+.databricks/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
+# Generated data can be rebuilt with: python src/data_generator/generate.py --out data
+# It is committed in this repo so reviewers can browse it; uncomment to stop tracking it.
+# data/

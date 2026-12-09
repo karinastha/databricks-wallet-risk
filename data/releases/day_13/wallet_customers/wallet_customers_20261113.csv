@@ -1,0 +1,6 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000124,BINOD GHIMIRE,9818102469,binod.ghimire510@outlook.com,1998-07-20,FULL,Kathmandu,UPSERT,2026-11-12T07:55:37Z
+W000346,Kamala Tamang,+977-9766227644,kamala.tamang878@gmail.com,2004-08-20,FULL,Birgunj,UPSERT,2026-11-12T05:49:15Z
+W000275,Binod Magar,985-5613463,,2003-01-13,FULL,Kathmandu,UPSERT,2026-11-13T14:06:01Z
+W000022,Dipak Prasad Thapa,+977-9764299055,dipak.thapa578@yahoo.com,1977-03-16,FULL,Biratnagar,UPSERT,2026-11-13T11:06:07Z
+W000177,Bimala Poudel,+977 980 959 5903,,1967-12-18,FULL,Lalitpur,UPSERT,2026-11-13T03:49:26Z

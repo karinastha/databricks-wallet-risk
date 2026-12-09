@@ -1,0 +1,2 @@
+cif_id,first_name,middle_name,last_name,mobile_no,email,dob,citizenship_no,address_city,branch_code,op,updated_at
+CIF1000171,Anil,Prasad,Lama,+977-9843008898,anil.lama382@gmail.com,1982-05-27,33-04-76-16019,Bhaktapur,BR038,UPSERT,2026-11-16T10:37:34Z

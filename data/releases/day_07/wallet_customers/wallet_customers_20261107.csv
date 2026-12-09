@@ -1,0 +1,6 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000255,Manisha Bista,+977 976 538 3277,,1976-03-10,FULL,Butwal,UPSERT,2026-11-06T05:45:11Z
+W000111,krishna dahal,9827501590,krishna.dahal707@hotmail.com,1990-10-23,FULL,Kathmandu,UPSERT,2026-11-07T09:29:14Z
+W000273,Sanjay Kumar Rai,9814879280,sanjay.rai844@gmail.com,1994-10-10,FULL,Kathmandu,UPSERT,2026-11-07T12:42:49Z
+W000348,Nirmala Tamang,9779749747700,nirmala.tamang691@yahoo.com,1991-06-23,FULL,Butwal,UPSERT,2026-11-07T16:04:13Z
+W000434,santosh kc,+977-9741108301,santosh.kc163@hotmail.com,,MIN,Lalitpur,UPSERT,2026-11-07T12:42:25Z

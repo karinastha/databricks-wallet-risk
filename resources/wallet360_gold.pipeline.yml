@@ -1,0 +1,16 @@
+# Gold: point-in-time fact, velocity features, fraud flags, daily risk report (materialized views).
+resources:
+  pipelines:
+    wallet360_gold:
+      name: wallet360_gold_${var.env}
+      catalog: ${var.catalog}
+      schema: ${var.gold_schema}
+      serverless: true
+      root_path: ../src
+      configuration:
+        catalog: ${var.catalog}
+        silver_schema: ${var.silver_schema}
+        bronze_schema: ${var.bronze_schema}   # wallet_velocity_live streams straight from bronze
+      libraries:
+        - glob:
+            include: ../src/transformations/gold/**

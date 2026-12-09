@@ -1,0 +1,5 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000104,hari lama,+977-9848646569,hari.lama927@hotmail.com,,MIN,Biratnagar,UPSERT,2026-11-17T11:24:55Z
+W000182,Lakshmi Ghimire,9741240929,,,MIN,Lalitpur,UPSERT,2026-11-17T15:09:31Z
+W000045,Sita Thapa,9779841289171,sita.thapa280@hotmail.com,1993-12-10,FULL,Kathmandu,UPSERT,2026-11-18T03:30:00Z
+W000325,Anil Bista,9866319298,,2002-05-27,FULL,Nepalgunj,UPSERT,2026-11-18T03:02:13Z

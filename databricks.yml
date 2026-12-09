@@ -1,0 +1,57 @@
+# Wallet Risk 360 — Databricks Asset Bundle
+# Docs: https://docs.databricks.com/dev-tools/bundles/index.html
+#
+# One catalog per environment, one schema per layer (landing, bronze, silver, gold).
+# Catalog and schema names are variables, never hard-coded in code (enforced by
+# src/tests/test_no_hardcoded_catalogs.py, copied from the bootcamp repo).
+bundle:
+  name: wallet_risk_360
+
+include:
+  - resources/*.yml
+
+# Don't upload the local copy of the generated data to the workspace: the setup job generates it
+# straight into the Volume. The demo SQL files and src/ are synced.
+sync:
+  exclude:
+    - data/**
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment (Free Edition fallback, if CREATE CATALOG is not allowed, is "workspace")
+    default: wallet360_dev
+  bronze_schema:
+    description: Schema for raw tables
+    default: bronze
+  silver_schema:
+    description: Schema for clean tables, quarantine, SCD2 dimensions and identity resolution
+    default: silver
+  gold_schema:
+    description: Schema for features, fraud flags and the daily risk report
+    default: gold
+  env:
+    description: Environment name, used in resource names
+    default: dev
+
+targets:
+  dev:
+    # Development mode: resources get a "[dev <your name>]" prefix and schedules are paused.
+    mode: development
+    default: true
+    workspace:
+      # Put your Free Edition workspace URL here (the address bar when you are logged in), e.g.
+      # host: https://dbc-1a2b3c4d-5e6f.cloud.databricks.com
+      host: https://REPLACE-WITH-YOUR-WORKSPACE.cloud.databricks.com
+    variables:
+      catalog: wallet360_dev
+      env: dev
+
+  prod:
+    # Free Edition has one workspace, so "prod" is the same workspace with its own catalog.
+    mode: production
+    workspace:
+      host: https://REPLACE-WITH-YOUR-WORKSPACE.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: wallet360
+      env: prod

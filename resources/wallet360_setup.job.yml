@@ -1,0 +1,17 @@
+# One-off: create UC objects and generate the synthetic dataset into the Volume.
+resources:
+  jobs:
+    wallet360_setup:
+      name: wallet360_setup_${var.env}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ../src/notebooks/00_setup.py
+        - task_key: generate_data
+          depends_on:
+            - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ../src/notebooks/01_generate_data.py

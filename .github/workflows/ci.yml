@@ -1,0 +1,48 @@
+# CI: unit + end-to-end tests on every push and pull request (no Databricks workspace needed),
+# then validate and deploy the bundle to dev when the DATABRICKS_HOST / DATABRICKS_TOKEN secrets exist.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Tests (local Spark)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4      # PySpark needs a JVM
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Run tests (catalog guard, normalisation, identity, end-to-end vs ground truth)
+        run: pytest -q
+
+  deploy-dev:
+    name: Validate and deploy bundle to dev
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - name: Validate
+        if: env.DATABRICKS_TOKEN != ''
+        run: databricks bundle validate -t dev
+      - name: Deploy
+        if: env.DATABRICKS_TOKEN != ''
+        run: databricks bundle deploy -t dev
+      - name: Skip (no secrets configured)
+        if: env.DATABRICKS_TOKEN == ''
+        run: echo "Add DATABRICKS_HOST and DATABRICKS_TOKEN repository secrets to enable deployment."

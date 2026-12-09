@@ -1,0 +1,9 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000115,BIMALA GHIMIRE,9845419028,,,MIN,Kathmandu,UPSERT,2026-11-16T08:42:41Z
+W000138,Manisha Basnet,980-4067770,manisha.basnet141@gmail.com,,MIN,Kathmandu,UPSERT,2026-11-16T08:31:13Z
+W000279,Ramesh Kumar Shahi,+977-9749042372,,,MIN,Biratnagar,UPSERT,2026-11-16T16:51:32Z
+W000203,Sarita Thapa,+977 981 475 8843,sarita.thapa715@outlook.com,,MIN,Dharan,UPSERT,2026-11-17T08:59:31Z
+W000373,Sushila Karki,+977-9767340032,sushila.karki921@gmail.com,1986-06-24,FULL,Kathmandu,UPSERT,2026-11-17T09:26:27Z
+W000053,kiran rai,9819170395,kiran.rai10@hotmail.com,,MIN,Kathmandu,UPSERT,2026-11-17T13:36:19Z
+W000176,Prakash Bahadur Magar,9829298265,prakash.magar27@gmail.com,,MIN,Bhaktapur,UPSERT,2026-11-17T16:52:51Z
+W000309,Bikash Bhattarai,9741902100,bikash.bhattarai41@outlook.com,,MIN,Bhaktapur,UPSERT,2026-11-17T02:48:18Z

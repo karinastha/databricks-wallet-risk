@@ -1,0 +1,5 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000370,ROSHAN GHIMIRE,9807284023,roshan.ghimire997@gmail.com,,MIN,Kathmandu,UPSERT,2026-11-25T10:34:13Z
+W000109,Santosh Shrestha,9826532052,,1983-05-04,FULL,Dharan,UPSERT,2026-11-26T12:46:48Z
+W000357,Rajesh Rai,+977 974 005 1574,,,MIN,Butwal,UPSERT,2026-11-26T04:01:58Z
+W000121,Shanti Gurung,9869249336,shanti.gurung697@outlook.com,1982-11-03,FULL,Kathmandu,UPSERT,2026-11-26T03:21:42Z

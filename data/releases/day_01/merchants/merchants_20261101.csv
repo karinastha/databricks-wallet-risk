@@ -1,0 +1,61 @@
+merchant_id,merchant_name,mcc,category,city,risk_category
+M0001,Gandaki Clothing,5651,Clothing,Pokhara,LOW
+M0002,Sagarmatha Online Gaming,7995,Online Gaming,Pokhara,HIGH
+M0003,Sagarmatha Electronics,5732,Electronics,Kathmandu,MEDIUM
+M0004,Mustang Fuel,5541,Fuel,Kathmandu,LOW
+M0005,Koshi Telecom Recharge,4814,Telecom Recharge,Biratnagar,LOW
+M0006,Gandaki Telecom Recharge,4814,Telecom Recharge,Bharatpur,LOW
+M0007,Sagarmatha Airline,4511,Airline,Butwal,MEDIUM
+M0008,Phewa Clothing,5651,Clothing,Kathmandu,LOW
+M0009,Himalayan Money Transfer Agent,6051,Money Transfer Agent,Lalitpur,HIGH
+M0010,Sagarmatha Electronics,5732,Electronics,Biratnagar,MEDIUM
+M0011,Mustang Airline,4511,Airline,Bhaktapur,MEDIUM
+M0012,Himalayan Telecom Recharge,4814,Telecom Recharge,Bharatpur,LOW
+M0013,Annapurna Clothing,5651,Clothing,Kathmandu,LOW
+M0014,Gandaki Grocery,5411,Grocery,Bharatpur,LOW
+M0015,Sagarmatha Restaurant,5812,Restaurant,Kathmandu,LOW
+M0016,Everest Clothing,5651,Clothing,Birgunj,LOW
+M0017,Phewa Clothing,5651,Clothing,Kathmandu,LOW
+M0018,Janakpur Fuel,5541,Fuel,Kathmandu,LOW
+M0019,Lumbini Money Transfer Agent,6051,Money Transfer Agent,Dharan,HIGH
+M0020,Mustang Electronics,5732,Electronics,Kathmandu,MEDIUM
+M0021,Mustang Electronics,5732,Electronics,Biratnagar,MEDIUM
+M0022,Gandaki Online Gaming,7995,Online Gaming,Kathmandu,HIGH
+M0023,Annapurna Restaurant,5812,Restaurant,Butwal,LOW
+M0024,Janakpur Airline,4511,Airline,Kathmandu,MEDIUM
+M0025,Mustang Pharmacy,5912,Pharmacy,Pokhara,LOW
+M0026,Sagarmatha Fuel,5541,Fuel,Kathmandu,LOW
+M0027,Bagmati Grocery,5411,Grocery,Dharan,LOW
+M0028,Koshi Pharmacy,5912,Pharmacy,Butwal,LOW
+M0029,Sagarmatha Clothing,5651,Clothing,Kathmandu,LOW
+M0030,Gandaki Fuel,5541,Fuel,Kathmandu,LOW
+M0031,Sagarmatha Grocery,5411,Grocery,Kathmandu,LOW
+M0032,Annapurna Online Gaming,7995,Online Gaming,Lalitpur,HIGH
+M0033,Gandaki Telecom Recharge,4814,Telecom Recharge,Dharan,LOW
+M0034,Annapurna Grocery,5411,Grocery,Lalitpur,LOW
+M0035,Phewa Electronics,5732,Electronics,Biratnagar,MEDIUM
+M0036,Mustang Telecom Recharge,4814,Telecom Recharge,Butwal,LOW
+M0037,Bagmati Fuel,5541,Fuel,Nepalgunj,LOW
+M0038,Janakpur Grocery,5411,Grocery,Kathmandu,LOW
+M0039,Gandaki Online Gaming,7995,Online Gaming,Lalitpur,HIGH
+M0040,Gandaki Fuel,5541,Fuel,Pokhara,LOW
+M0041,Mustang Clothing,5651,Clothing,Birgunj,LOW
+M0042,Bagmati Grocery,5411,Grocery,Butwal,LOW
+M0043,Bagmati Telecom Recharge,4814,Telecom Recharge,Pokhara,LOW
+M0044,Mustang Clothing,5651,Clothing,Kathmandu,LOW
+M0045,Koshi Fuel,5541,Fuel,Butwal,LOW
+M0046,Lumbini Pharmacy,5912,Pharmacy,Biratnagar,LOW
+M0047,Janakpur Grocery,5411,Grocery,Butwal,LOW
+M0048,Gandaki Grocery,5411,Grocery,Butwal,LOW
+M0049,Gandaki Grocery,5411,Grocery,Kathmandu,LOW
+M0050,Bagmati Electronics,5732,Electronics,Nepalgunj,MEDIUM
+M0051,Bagmati Telecom Recharge,4814,Telecom Recharge,Bharatpur,LOW
+M0052,Ilam Fuel,5541,Fuel,Lalitpur,LOW
+M0053,Sagarmatha Restaurant,5812,Restaurant,Butwal,LOW
+M0054,Everest Pharmacy,5912,Pharmacy,Kathmandu,LOW
+M0055,Lumbini Airline,4511,Airline,Pokhara,MEDIUM
+M0056,Mustang Restaurant,5812,Restaurant,Kathmandu,LOW
+M0057,Bagmati Electronics,5732,Electronics,Pokhara,MEDIUM
+M0058,Lumbini Electronics,5732,Electronics,Kathmandu,MEDIUM
+M0059,Janakpur Online Gaming,7995,Online Gaming,Lalitpur,HIGH
+M0060,Himalayan Electronics,5732,Electronics,Dharan,MEDIUM

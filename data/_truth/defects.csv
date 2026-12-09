@@ -1,0 +1,1615 @@
+defect,txn_id,event_id,expected
+D8_ORPHAN_REFUND,TXN0000010333,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010334,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010335,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010336,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010337,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010338,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010339,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010340,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010341,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010342,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010343,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010344,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010345,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010346,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010347,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010348,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010349,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010350,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010351,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010352,,refund_link ORPHAN (F4 person)
+D8_ORPHAN_REFUND,TXN0000010353,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010354,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010355,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010356,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010357,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010358,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010359,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010360,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010361,,"refund_link ORPHAN (single, near miss for R04)"
+D8_ORPHAN_REFUND,TXN0000010362,,"refund_link ORPHAN (single, near miss for R04)"
+D9_REFUND_BEFORE_PARENT,TXN0000010153,,"PENDING_PARENT until parent TXN0000008027 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010110,,"PENDING_PARENT until parent TXN0000005432 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010105,,"PENDING_PARENT until parent TXN0000004901 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010172,,"PENDING_PARENT until parent TXN0000005987 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010163,,"PENDING_PARENT until parent TXN0000008206 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010104,,"PENDING_PARENT until parent TXN0000001498 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010158,,"PENDING_PARENT until parent TXN0000002189 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010167,,"PENDING_PARENT until parent TXN0000000843 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010100,,"PENDING_PARENT until parent TXN0000004687 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010118,,"PENDING_PARENT until parent TXN0000004092 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010130,,"PENDING_PARENT until parent TXN0000007644 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010174,,"PENDING_PARENT until parent TXN0000002100 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010127,,"PENDING_PARENT until parent TXN0000005235 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010117,,"PENDING_PARENT until parent TXN0000004287 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010149,,"PENDING_PARENT until parent TXN0000001663 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010140,,"PENDING_PARENT until parent TXN0000007764 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010168,,"PENDING_PARENT until parent TXN0000000731 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010141,,"PENDING_PARENT until parent TXN0000008913 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010166,,"PENDING_PARENT until parent TXN0000001428 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010156,,"PENDING_PARENT until parent TXN0000006253 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010095,,"PENDING_PARENT until parent TXN0000006547 lands, then MATCHED"
+D9_REFUND_BEFORE_PARENT,TXN0000010134,,"PENDING_PARENT until parent TXN0000002764 lands, then MATCHED"
+D10_OVER_REFUND,TXN0000010093,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010121,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010122,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010180,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010170,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010101,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010136,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010161,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010098,,refund_link MATCHED_OVER_REFUND
+D10_OVER_REFUND,TXN0000010146,,refund_link MATCHED_OVER_REFUND
+D4_LATE_1_3_DAYS,TXN0000009386,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001116,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009893,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006373,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008271,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000727,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001856,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007403,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008682,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000563,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001136,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004109,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007522,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000247,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004583,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006498,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004573,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009072,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003201,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003456,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007850,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000196,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003940,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000373,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000492,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004267,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003440,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002768,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004701,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005418,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001294,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006445,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000939,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000512,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001645,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009804,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003699,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005944,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006398,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010031,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000578,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007438,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005896,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008193,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004792,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009577,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004340,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003586,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005499,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009484,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007264,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004522,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003260,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007607,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006142,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001884,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003311,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009720,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005064,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001324,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003993,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000781,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002054,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000177,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007812,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007838,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006236,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004709,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008618,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006863,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000442,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002485,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002118,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001613,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005457,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001135,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005008,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001858,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009886,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008731,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006741,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002435,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000783,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005048,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007348,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006232,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008310,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005063,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002674,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007477,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005543,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001230,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000926,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001163,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008571,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005294,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006021,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008637,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000018,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004551,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003751,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009935,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004334,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001629,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003011,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009570,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004755,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008425,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004151,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000025,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006489,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007139,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010175,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008364,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008316,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009590,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005935,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009890,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001123,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000958,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009656,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002305,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001850,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000592,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009701,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000528,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005735,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008864,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008782,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004651,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007615,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008607,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007379,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006913,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008561,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005706,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010142,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000010,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006803,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000022,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008191,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006931,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001279,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005197,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004129,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000139,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005184,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006117,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003063,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005684,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001071,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007473,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000168,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000836,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008291,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006414,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010005,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008251,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002180,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008265,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004416,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001433,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005973,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000013,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006158,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008422,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003463,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005830,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009168,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002472,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001837,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003971,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002076,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005490,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009411,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000834,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008170,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001752,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001417,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002476,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001309,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006945,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003231,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005081,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001241,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002275,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002368,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006702,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004214,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000577,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009642,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002012,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006706,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003487,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005854,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009882,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006175,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005790,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002880,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008717,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005895,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005904,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001299,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000769,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000642,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005820,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007704,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000465,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002346,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002547,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003618,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010125,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005381,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005433,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001311,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006391,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001176,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004740,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000060,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009677,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009649,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005500,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004875,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007499,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004001,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001792,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000497,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003757,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001130,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008110,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004630,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009664,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001824,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001838,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006167,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000691,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001148,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007452,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009367,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007787,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002454,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004858,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003129,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001632,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004169,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003214,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005057,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009515,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001457,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004764,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007432,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007087,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001046,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006332,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009567,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001231,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005232,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004731,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002113,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007168,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006296,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004689,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001852,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001949,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000303,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008941,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002347,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006421,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006153,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006323,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004480,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009625,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004038,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004619,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003924,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008395,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008246,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008092,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008478,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001184,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008059,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006848,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009151,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006362,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000722,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009496,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008906,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005862,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002284,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003716,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002805,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000145,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005555,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005269,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005265,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001284,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007390,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008514,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004009,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005636,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000132,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002580,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005394,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009755,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004079,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002399,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006607,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005124,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000377,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003846,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005602,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000917,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002412,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000265,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004031,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008707,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002480,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007340,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006063,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006701,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005758,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000141,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006351,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001938,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003448,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000010152,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003866,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007108,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003191,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009751,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005315,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001454,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008357,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007167,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005726,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006912,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000941,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009042,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004047,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005794,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000385,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005475,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006769,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006128,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005459,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006589,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000004,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000370,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002934,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007159,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001603,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009172,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002003,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002056,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009818,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003148,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000267,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002098,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001278,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009671,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000600,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009990,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007446,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005629,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009986,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008688,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000341,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007412,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008336,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007670,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009180,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004737,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006370,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004180,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000426,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000095,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004733,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006229,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005950,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006480,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003591,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006516,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003313,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004411,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006721,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005743,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003023,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007481,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003388,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006371,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000378,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001200,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003493,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008270,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006949,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000088,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002066,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004671,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007791,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005125,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000643,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004271,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002622,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002256,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007002,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000167,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000061,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001644,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003292,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005174,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007939,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003078,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000855,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003381,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006174,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007214,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004995,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002602,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008966,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007900,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009514,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006907,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002037,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003241,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002833,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004134,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006819,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001449,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004537,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002944,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003677,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001453,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004660,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003033,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006035,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000708,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007349,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000854,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001605,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003943,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004844,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000821,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008375,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000235,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007574,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005819,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003099,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009111,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006386,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007799,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009939,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006080,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004772,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004316,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006855,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000192,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003689,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009148,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009039,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002613,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005848,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008796,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004810,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002705,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004967,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003332,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002062,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003657,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006934,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001822,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006963,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005405,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008909,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000349,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002710,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007387,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002135,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004081,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009346,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009232,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007322,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009227,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004718,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000003663,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000477,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004355,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007677,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004778,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004916,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008177,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000002492,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009765,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007382,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001470,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000004751,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009353,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009508,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000005126,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008885,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009108,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000009976,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007017,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001561,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000007641,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000001797,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000008145,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000674,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000006001,,counted on its event day after rerun
+D4_LATE_1_3_DAYS,TXN0000000507,,counted on its event day after rerun
+D5_VERY_LATE,TXN0000004348,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000005192,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000002599,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000007233,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000002617,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000005643,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000005429,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000006545,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000004114,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000006161,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000004568,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000007011,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000000520,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000005203,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000006619,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000001357,,"arrives 2026-12-01, is_late=true"
+D5_VERY_LATE,TXN0000003949,,"arrives 2026-12-01, is_late=true"
+D3_OUT_OF_ORDER,TXN0000009879,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004478,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006241,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006831,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007582,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006056,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009324,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002439,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003553,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005206,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010135,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004358,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009494,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001301,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007080,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006103,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009552,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007275,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007737,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005860,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001259,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001287,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008187,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007645,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004221,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005750,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009076,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004626,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008562,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004043,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006523,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009782,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008454,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003990,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001588,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004393,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009947,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003086,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005384,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000877,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006359,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000401,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003970,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004183,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002096,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006020,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003445,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004181,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009372,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009350,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000367,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000663,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003507,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006012,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008538,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000951,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000562,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003818,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006322,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003465,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008240,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005609,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005559,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000554,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005375,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002143,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004388,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000633,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005027,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006578,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004569,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004154,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006061,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006583,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002789,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001237,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003580,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005898,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010141,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009844,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004999,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005137,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010108,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005531,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008292,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003684,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002186,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003140,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008272,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007178,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002301,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008392,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000291,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008976,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007370,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005991,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003149,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000998,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004804,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009189,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005577,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005422,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001423,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005478,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006905,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001934,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004753,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008602,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000483,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010038,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003726,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003748,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005089,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008180,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000786,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005003,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001944,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000795,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004217,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004030,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002447,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005011,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008368,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002159,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002545,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004497,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008051,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003248,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007630,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001954,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004065,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001711,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009417,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002670,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002002,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003999,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005286,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003435,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008940,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004227,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003975,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008121,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003072,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003514,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002697,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006817,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005436,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002041,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008362,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009249,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005408,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007893,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002387,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003517,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008046,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004708,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004601,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000597,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004056,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000005102,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006597,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007384,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010099,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002861,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007224,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008743,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004714,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007118,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009810,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008831,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009396,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000514,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003944,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008035,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006753,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006730,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006125,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000241,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000695,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002364,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000008761,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007185,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007769,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006879,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007181,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000004552,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000846,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000002433,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000003027,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009626,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006210,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007591,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000010082,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001992,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000009052,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007359,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007210,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000007521,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000345,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000885,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000001455,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000000965,,final status wins although INITIATED arrives a day later
+D3_OUT_OF_ORDER,TXN0000006867,,final status wins although INITIATED arrives a day later
+D2_RETRY_DUPLICATE,TXN0000007301,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004427,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004763,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003743,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006866,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001201,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001973,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000724,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007832,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005842,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007057,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005666,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009250,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005537,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005673,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003710,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007666,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009885,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002777,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004289,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006792,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008871,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003821,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001801,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000193,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001573,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006959,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001544,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004456,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004538,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006611,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002191,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008783,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002290,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000076,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008349,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009789,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005289,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007459,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002397,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008205,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002839,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009586,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005764,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008927,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008964,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004586,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004193,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004285,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002559,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009894,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002535,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001812,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000010019,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006459,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000393,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000010117,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002596,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007429,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002017,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005979,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001022,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000743,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003526,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007710,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000131,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004665,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007078,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000923,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001312,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008955,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006751,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001598,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001203,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000008907,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009835,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004627,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004945,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004007,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009436,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004517,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004640,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001651,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000126,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003130,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000002299,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003404,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000004190,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003905,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000006651,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007055,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009291,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003003,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005645,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009538,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000007602,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000003347,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000000359,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000005930,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000009171,,one row in silver
+D2_RETRY_DUPLICATE,TXN0000001781,,one row in silver
+D1_EXACT_DUPLICATE,TXN0000001145,EV76af5e622c2d67,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006519,EV0e5a8d142d1352,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003463,EVa6edfd7d95d3d3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007149,EV278fd635d34236,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008261,EVf75585c6b1f18b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002154,EVcfd408c4e6159c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007682,EVd83c91b82f5081,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009135,EVa5726fdab5bf9d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010024,EVc0221db5f880ff,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001821,EV893cbd95c558ab,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001848,EVc64d9c23adb501,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005330,EV0e82fd16365a64,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001034,EVb3c4e02974a2ed,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001837,EVe7ef50dc12ab6f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001689,EV759d3b8fc15373,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008165,EV50e6c4fcc8acce,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006196,EVf855ba28e879d0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006693,EV507e59c4ba39e6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009223,EV9de72fd9beddb9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004396,EV3d4e61602033a7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010003,EV9a6940a6581eb6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007472,EVc946694025fec8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007691,EVd83ba2a77dbe89,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000021,EVe9767b8785b545,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003049,EVb37b6df010d498,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003437,EVb186ef9479d7e8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008453,EVca97f906a4960a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008041,EV73dd453830c4ec,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009719,EV7495dba678dbbf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001370,EVce98b590672491,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003814,EV9077f74a91aa8d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004524,EVe441a17888825d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001915,EVbbc30f5fb7911a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001328,EV0d085cf766f877,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002513,EV23bce0458ac7f4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004076,EVfa0829684dedc2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007484,EVbc5254e8a92beb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000633,EV74e321deb2d86e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005948,EV12f56eef8a5d31,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000155,EV986448ea75da93,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005651,EV97984e69e46c10,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008454,EV4b6b788999fa00,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007193,EV75960c80e4e624,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006013,EV293c62596b0eaa,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002994,EVa383f5fec766d6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008084,EVe6797493560f5d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009064,EV67caf704ced3e7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008615,EV8e4ee1832dcac6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001335,EV9acd428a069837,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008033,EV4a02920d18a575,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006283,EV43288cd0fbad16,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000999,EV0cda2853acf202,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008379,EV862743edb7ce88,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004741,EVe02dce3457ce2e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009659,EV3a186f832ce22c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002356,EV0dbe5ebcb056de,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007015,EV961f2f60dddf2f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003283,EVb211bfc0e805c2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007590,EV6a9c41527caca3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001249,EV40d5a2c3a7c62d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004624,EVe38123afae9e1f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007262,EVdeb989c678ddea,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008775,EV0cde8d524dd3c2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000244,EV89f464c92edaa4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005581,EVe8a6c0980cd7c4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000840,EVd31211ca32e757,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002447,EV243405baf65352,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004199,EV9907897cd00bca,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006168,EV33e9646e6592cf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009969,EVa02989592ea156,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006105,EVa1e36337ab44ed,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006886,EV267df873260307,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005702,EV8eb2cce29261f0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001951,EV933abc88caaa4b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005042,EVca55f77bdb7bcc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000652,EVff3b72a0b7d9ca,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002945,EV40543c4160d6d6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001219,EVbf6c06dadd256c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009030,EV21c96af9841c17,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005195,EV44e45ecd14f47a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008811,EVa4224295e309e4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006501,EV18bba704c5ee87,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007554,EV6620a6d69cb7b7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000879,EV46a42fa94ad087,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005614,EVb387d6447cc0dc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010118,EV904902d1eef6a4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000215,EV7ef81708370140,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002986,EVb2eb9367d7f4e1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009693,EVf4d74ac652539d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000577,EV923b0113fb4d10,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009190,EV2f4dd6a2f57513,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010024,EVb7849793b1beb5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006380,EV917c151482cc21,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003160,EVe615a076575a1b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007325,EVc6f094ffa8dce6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000254,EV13f39fedeafe28,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001583,EVa48dd4e98773e7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001758,EV4484651557a928,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002119,EV5530209a0a58ed,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004518,EV14cb57f7085d44,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007868,EVbaf5ca5a87d652,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003152,EV885240c0489444,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008612,EV867bd0f0cdc4c7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000861,EV8a378f852d42f5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008599,EV8317919a8e0cb6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003687,EV9b753603410587,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008568,EV81c79dbdfb5576,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008391,EVa3ae889354d087,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004325,EV474d73347402e1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009641,EVd86f548b0b02dc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008346,EVe1348316287bcb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007987,EV94b8aa61ea6381,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007585,EV7d9d2735fc3859,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004952,EV4b8b206832d859,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005522,EVbf0fdc44ccc81d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005000,EV65e3e7d640952e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005090,EV88fd900120e91e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002027,EV35e2101aa0a2d7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000673,EVe7840c8cbb343c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007335,EVb6295b66d4ffc8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007375,EV1976c1e96296ad,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004299,EVcb9117f89e9e85,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000701,EV7d2f475dcbfaf7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004699,EVcdd9f644e84fff,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000158,EV8aa4345ad11fa0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003718,EV5c5a09596ad27d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001293,EVe6ed2a13c1e7ce,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009726,EV6439033ed2a184,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006980,EV9aad1a1ca8c2c9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002587,EV89502722eb037c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008433,EV20dbf71ee994aa,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001709,EVd7fa418648ea15,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005181,EV7a460862f6f369,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010111,EV8d0be31c2a27d4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007673,EV6984c30e6e3993,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004350,EVe0c2a2a3ee189d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004622,EV7dfbff1dce7e2d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010029,EV9060546d8bc8e1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009243,EVf945259fc9db85,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007571,EV3388efc77dd8f4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003186,EV65004340625dd3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002628,EV088debe37b359f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007122,EV57852543c0da61,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002073,EVd5e7964d3c7a1f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000869,EV93a671734f5d9b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007701,EV1f0bec0f6a4aae,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001206,EVfc9977aae3dc55,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008947,EV28b047b0c28846,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009225,EV84cf564eca8de0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004483,EV3903132caed852,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007892,EV1016cf689c4518,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006713,EVcd26925b4d1293,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003945,EV13798a53b8e70b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009562,EV68bb934fc318be,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004908,EV8fb1709fee0561,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004366,EV64d5f144f6b136,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009755,EV96ac602f9243c5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004788,EVe41010dd039675,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005887,EV67d233873c15c7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004010,EVf742c040aba249,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005385,EV3b443a76c98b0e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003481,EV306ccbb7141b61,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006408,EV9531fcc0f57d65,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000321,EVa3bf1fbcf2e73a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004995,EV92031e14b72939,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003247,EVbc91cc24fee271,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001826,EVb70c69ebb9dd31,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007381,EVeea0f09e52e070,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004940,EV31bda6d8f495fe,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004506,EV3588f4193c504b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006834,EV3a43b05b313046,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006751,EV2f36d9bea0b084,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010180,EV5728e98cd3aba9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009971,EV5b8a6e8ac2c9f7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007706,EVfd6d777529dc86,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007168,EV6062ef33622770,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007125,EV2814287c7d67e5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000117,EVcf9647e8fb6308,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009486,EV2b16e64f58d84c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003432,EV75c1468e670d4b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003710,EVae4fabe75ea5a1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002871,EV104afbb8c258f2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004526,EVcb872e70ae9323,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004925,EV34147480574a3a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005911,EVe9c44e7a6bfc08,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000018,EVb721ad70aead92,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007788,EV5a99a0e91cb3e9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005821,EV8dd6d0be96d437,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000653,EVfe5aa76e5f8305,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007107,EVf6d7767ff62cf4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003196,EV2c0c9170d98486,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009584,EVb57cfcdd655178,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005766,EV8391876d24dedb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007574,EV9fdb5911fc3885,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006652,EV14235ca890f58b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004845,EV97074fa47808a5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002809,EV5de5e486888023,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005422,EV972bfd5ee8f103,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004447,EVed86c72f7c4032,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009748,EVd5ab3f2de755d8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010079,EVb96bcd2f470907,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007069,EV415b658e8aef91,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004708,EVc1af814f176975,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001911,EVdd2a1a5df95bc7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009165,EVf2b07413b2addf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008179,EVfcd1b3d8f826bb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005799,EV37d167fe47bc97,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005073,EV1a7007659b80e6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006416,EV5660b715e8f6b8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003129,EVa8bd741a22edc6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003908,EV50223f91c4178b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001544,EV03e4bae8ad9302,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000438,EV49cc4622972542,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009607,EVf414d00a0a18ba,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008760,EV6b7259046eeac4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007934,EV65ad8d46b10da2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004594,EVd721a2d08a5bd0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009644,EVb7fbe28d294a63,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004152,EV472af9c2b4aaa0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008740,EV2c9b43d82cc9d6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004539,EVda78960d71512c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006384,EV5c68a82fe47fab,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006884,EV82e89f7e7fb134,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000571,EV6c816e206543da,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006456,EVc7127223923de8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003162,EV52b57b90eefe35,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006760,EV8c725bbb09b58a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003291,EV14ee896f76d5f1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000537,EVb629961be79f28,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009146,EVb6e49c907edb87,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005729,EVe697eb778643d9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006670,EV0530dc21848f20,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000164,EVf91d4ed2cc7f9c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005194,EVc051687c092f4a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004383,EV7566d46f8cd0ad,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004280,EV8991dee241d949,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005317,EV7c624f5c13da5b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006784,EVa0203fc8acce61,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001024,EV768f02001632d0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004668,EV4689fc78c2b21f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008955,EVd5ca0281678f6f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008378,EVe1c6d7ce06547a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008106,EVa5ee4ee1e2ac91,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005481,EVf9e99c2e2fce74,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010127,EVf785b479265b60,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008345,EV909dbfaa5b12b1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001286,EV8a0e50d7f8b921,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001532,EV3963835adcbd4e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010153,EV9a4d3d31c3fc36,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001685,EV0217c90875b7c3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006927,EV7645a05799f72c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009221,EV434fcf988b9753,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007283,EV0108b9e0b40f75,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002863,EV5d9664bbe2eee5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003946,EV71b2f9308dfd7b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002793,EV77526eb2a4d932,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001684,EVeeb6e60e593ec0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001975,EVa03874bd337b0e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005945,EV22c162216ea869,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004763,EVee2a17c9ec964f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008355,EV7167d9f3382f26,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009259,EV2a4236a36d59b4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006869,EVbadb06e3a306f7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000833,EV5f3710e8e4accd,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005060,EV3cc6e241c3b5d2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008127,EV9960e6e71c68f4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005798,EVd7e1471b507687,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008953,EV11f90ed1a4dc96,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010065,EV3f105c9854b4eb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001702,EV1b3228f0a31677,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000393,EV334b50d86298a7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009521,EVeb2f181768007c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003381,EV418b9d3c256e4c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000140,EV95529515bbcad9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005281,EV919d56afe5018d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000507,EV1093856d49330c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004037,EVe3161ea91db80e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003490,EV79f710a8d23a02,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002990,EVb1227f07424da7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003830,EV813c758a3d1530,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000790,EV45dc70349c98fc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009528,EV906ec82388e61d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004445,EVc6729d02a2afd8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003979,EVa27c31bd9dfb50,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000624,EV85f4bd1ee84496,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009372,EV559568a23f28c8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007736,EV3346c8e28f1cc8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002040,EV981af075d0623e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008667,EV3b4a680274fcd1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009756,EV75fe5259726c89,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009314,EV54f485b7d4cd05,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005854,EV2cfc8e25f17aa8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000117,EVb90eb15c010b36,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002300,EV431993670c13e7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010087,EV26ffb89075bfd1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001138,EV033a3b757d355c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005247,EV93734f60e4ad96,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005979,EV149280fa065172,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005695,EV61e0de4edda6d5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009416,EV6802034ee321b5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001277,EV6cc6c12fc4b8e4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003464,EV0ff9c507f9121f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009420,EV83d5d04b71f73c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000847,EVca43d3058a196b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005528,EV2f79a696dc93e4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002572,EVe7d651b6a83c40,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007396,EV57f627b26da443,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004665,EV23280feddf0b2e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001833,EVf075d9c7fa0bf5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006814,EV539b36e5747558,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003334,EVb6839d7af86684,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006555,EV97b96c2cfdf1c0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008377,EV3200c74bc43d1b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004398,EV1a276b92786553,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007060,EV5aa6f265c23fce,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006348,EV8fde9f644a84b9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000306,EVacf7410312a871,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007562,EVed3de1232dea96,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003192,EV114b64532f4810,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009733,EV77abc7aae89257,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009163,EVc2a92bfd727006,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001187,EVc9a782719adb3e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003325,EV679cc4cb7cb9b6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009804,EV338614d4e2de6f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001616,EV59f60c82fa2ff1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001018,EV14bfcf9426b628,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008905,EVd18c2eb24eb4cc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006939,EV89ae4c038462a2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006863,EVc9335c5f1f2f0f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003009,EV664398333eb9ed,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008700,EV891958efc0b395,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006291,EVc47195a6a8dd14,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008758,EV6cb2eda6fd76ee,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001708,EV67ce71af2a5803,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007215,EV2c7a0668e6d46d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009774,EVaea875da706862,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001396,EVa488a249933e83,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008314,EV68151055a23228,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005570,EVbb688c780b3ab7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000533,EV534d9f232ca66a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005615,EVf6dbadc9fca8dd,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005066,EVc364e6e92a3b2c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004963,EVc4f403d61ed816,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008452,EVb94e69d6e7175f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005357,EV0fe21ace855755,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001632,EV6112b390014d65,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003018,EV7d796b388b5988,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006799,EVfeda1a41585c06,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002347,EV302d55af6c6382,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001159,EVac73ca30fb7561,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004536,EV14dae700290fd8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008846,EV40f0c771945c2d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010117,EVcd414592774343,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003286,EV45a5206fa347bc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008990,EVecd62e17f13f4c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000096,EV3f5af5c7159640,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009386,EV578d18b782978a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010141,EV713d559cf4f641,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003116,EV8d73bf272b0ef6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001459,EVe2b581a256e8f2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003793,EV54afafff57c462,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008936,EV97c147413614b2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004140,EVb7af20ac97f2c7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002417,EVfb55262d401022,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002601,EV6cea454891c760,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009737,EV66dc8d38ff051f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003580,EVccf27f9906c0e4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008869,EVed6d60b4ebee3f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007003,EV2573ff02c3ca75,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008225,EV173e593a14c5ef,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000151,EV3915c130b4542e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008185,EV08dd802847c481,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001218,EV6e7bcead879c28,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007409,EV3067be66235545,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004339,EV45df29af3e9d2c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004001,EV4b50d1ccf29821,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007360,EVc6aac74350a608,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001636,EVd09874c51c28bb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004630,EV4ca9adb48c250d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008927,EVd9bf64a4782e08,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001236,EV89afe432d588db,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007530,EV8c48c2ba3f30fc,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001146,EVb3ed6b4beda614,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005576,EVe0775d6832c902,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009591,EV1d9e5763142d7d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005583,EVba38e0179b2985,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006816,EV5b6ccd55622190,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000777,EV4893afb3a17b0f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009820,EV7103ece0c101c1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009596,EVb8a7c867d4d68b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006691,EVd41e80c59502d7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000710,EV38fe9c30bcca40,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004887,EVa0cfe032fc3c5d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006080,EVc51614f3861ad7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006546,EV857f7f745fa273,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009601,EV7eab00e18f9891,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001222,EV36d37a4bbdf3e2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006420,EVec11f26c165cd8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006779,EVe6708125da4dc1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009399,EVf30d2af0e07373,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005436,EVd7afb7d2ac38e5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002493,EVd4d86aea1e51c0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008692,EV9bce67d4b2625c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006617,EV4166723103a043,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003060,EVe1534c34a7da87,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002561,EV3006a528311595,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002454,EV534f048f704aa2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009508,EVda0ea561edf1ed,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006918,EVcc8b3ce4ea1dbf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000454,EV1f6426e960e99c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003003,EV6345642784ed87,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001925,EVb5d7b0ac7580d5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007221,EV38164505a76dd9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002074,EVade6fae26de197,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004260,EV4f826136738b29,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006050,EV65897f40bde0fe,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006055,EV231bac9cccb572,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005228,EV373cc06ab741e2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009525,EV7f8cc0b5f50a39,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007189,EV7ded375986e118,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000528,EV6e947154e58ea7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005822,EV605d3e193d188b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005472,EV72e3be2ab93f04,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006562,EVe719cd4fe99f7d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000833,EVc221e6956428d4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004767,EV6abf45f902947b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004640,EVdc7f25130298d7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007821,EV0e66a6ec0e0a51,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003979,EV8e8939b1107ea5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001351,EV8ea894c4e870f2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007232,EV3ae7cd8643e2c5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000412,EV5bac116f986757,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007266,EV0041c97570004c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002389,EVcc3268f6fc1882,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000602,EVb6c2988566ff27,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005173,EV5d60a4e5c52946,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004769,EVebb140206901de,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004638,EVb4d0ee6e3d9e7f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001870,EV5a22c230f55333,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005954,EV3211ccc06b689a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005157,EVefc3e7deb50dc1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005736,EVf0de38be967027,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001162,EV8c3c290d390b4f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008506,EVa47a804eb7005e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008653,EVeaf1c76dda87b5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009538,EV655cee621113e8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009563,EV2051f575ae8411,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000048,EVb694449109d768,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008504,EV07fb6f58820b34,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008338,EV396c910d89d1ae,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007171,EVd7ebc12b88c437,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000366,EV5e9ecb6a85961a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001704,EVfbd60f467f2a7a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002841,EV81b7bcc267421b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008503,EVb03053c31e35a3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004497,EV0155802c927bd7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007512,EVbcf9d0aef1c82e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007420,EVe16698e76ea99c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007223,EVa945d5e41be910,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001978,EV4fd847c36f7e2c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007841,EV4a8418653a18fb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008380,EV33e766d16f0c89,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010176,EVd9a94d1e51fe9c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002697,EVc1bb0413a348bd,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007180,EVfb3f0d412b037a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005076,EV40bdcd3745f51e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001303,EV0e45f2cb282a6e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003402,EVa0840eee641e06,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005655,EV4218a61b8047ca,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001241,EV2f9157aa617814,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003503,EV03c8fc8ad535d8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009795,EV3a3215e7ea9f9c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000097,EV319236f00dc480,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008969,EV126bcd480c2e3c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002633,EV56a8dcd27ad3ae,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005699,EVd2e9e22d305e01,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000675,EVb5d1ee420a4527,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000182,EVcfb0c7dbb6f0ef,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007520,EVa92d637ffd45dd,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001379,EV3b24daa5d0b138,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001856,EV5ce1b6c2a32c13,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000915,EV86dc2d785314eb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000894,EVbc0fcdee24efdb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003502,EV5f18602324356a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008234,EVedc2aa098e0e11,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000403,EVb3500ce9139562,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002364,EVcdbdb7e0fac360,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001843,EVf77a1428047d02,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003743,EVd265cb52ccda8d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000174,EVde437be7c9333d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003926,EV3bf783103fbc3b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008560,EV59f04fb32c4c6d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004128,EV2f2efdf85fc331,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003055,EVed58840417d8ba,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002204,EVc8eb99b76d187e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002014,EVdf68a1ecda9c6e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005181,EV94c8e4dd267ca5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000250,EV44220d7482c013,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002956,EVa135941b02ced9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008007,EVb792ce9ae2dcb4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005386,EVbd6ce6043c25ac,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006328,EV88623ff4d68fa8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000195,EV381509b4cfe614,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005514,EV58bc51f3e009e0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002429,EV222ae98151354b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005085,EV92c30120831838,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004595,EVd93a8fddc553e6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004920,EVa471542b1d1df3,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000319,EVdc73cb58efee9f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002050,EVe0eedda8c148f9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001160,EVc728cbf8917638,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005369,EVf00ef66491072d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003139,EVc33067df7649c6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009655,EVa21c7372e22292,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009565,EV135d2fc86f63ce,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002040,EV40b1ac31707000,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002310,EVe7e1189cdf03d9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001371,EV0fed70c3a3fb4e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008307,EV59172265a8ffab,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000896,EV051c4dbea616d0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004238,EVa85e055322ff82,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003886,EV32d049e2512b1c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004853,EVd6904ff7134065,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006522,EVef280653546265,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002093,EV300154730dac60,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000471,EV96a85159d0a876,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002696,EVba19057c0e0f5b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005636,EV3282d69c7363e1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009831,EV3c237c97a70a8b,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008234,EV4dc9d26e4c4007,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000597,EV01fc2ad69ac56e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003576,EV1b46646fa88b99,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000670,EVe1465f989e8d69,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000969,EV9c335234b2a317,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009213,EV2290f53bfc5692,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009955,EV9b9e917ebb14bf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006709,EV65e8a3b92dcdfa,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003503,EVb11de54edf23fb,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007114,EVff1065017f066d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007782,EVbd1b7aea7c46d1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003226,EV2cacd612f9781f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002659,EVd29e858c86fed5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005335,EV86e254cf81249d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010015,EV6d64817913d8e8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004884,EV3af91fca36dd4c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006948,EV2f62bc931acafd,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006740,EVacb51941e5ff01,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002202,EV7b66af46cfd0ee,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005723,EV8ba4a62ae86346,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004044,EVc53e06ffc8cf41,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006678,EVa5987be864d08e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002049,EVcbde712041092d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001898,EVfe063da1a04e7a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002755,EV56cd95e36f2439,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000219,EV6fd71d71c76004,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001319,EV04e260c902b2b5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002099,EV48f6e8ed7e0a9d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000152,EVfab962b5e2a06c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008540,EVad71e5bbc5348c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007070,EV9e182c6405a5b7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004727,EV3eced6817a63b5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000010094,EV77c39c30c41fb7,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004065,EV9e3a0e530b2dfe,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003611,EV2947bb6f90158a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007075,EVa0860c765b1302,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002255,EVa8e8701f2cc88c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009985,EV49eea4f7abe83f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007909,EV57b020ec306f48,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002991,EVdafda8512157f5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000505,EV4320c7e602d91e,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008913,EVdce7e6eb77ed51,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005893,EV24861a946a9762,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000974,EVe062eb4234bd3d,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006079,EV986e6490e8e25c,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006265,EV70772ce9f24579,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005292,EVc602ba649ff956,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007670,EV6a1f4946f6cfc9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000391,EV5b7dad30b3621a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004310,EV817e31e4c3e1a6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004790,EV0c4fa67b859c07,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006541,EV7ada92d3a45235,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004363,EVe1f7b217ce70cf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003749,EVadc5e0f04439c0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007776,EVf85bca6dcc8c59,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006644,EV02acde832f9ded,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000047,EVb6aebde62d06bf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006722,EV070bbd84a43128,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006815,EV82dc911c5fe0a9,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007036,EV3a630d52ea8a46,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009970,EVcc7882b3e45e63,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007287,EV9a91a98ed2d0d2,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002833,EVb1c6dd6413ae8f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009618,EVfd315a3b8807a5,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004671,EVaf296716249749,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009799,EVde1102446590f1,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006362,EV4a5cc5233760f8,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003939,EV4911409222c035,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009913,EVe11b829f6c31c0,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000008806,EVc267ab76f7a71a,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009909,EVcfab3e46e38b55,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000005104,EVdacbe27b4c7892,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000002228,EV3a9c5207cbdc29,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000003034,EV8a35dadc5f7386,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000009644,EV2fb95333284f13,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006854,EV27087c706c0d14,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000006076,EVcaf7f0881fd725,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001433,EV3a0a05af3da3bf,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007645,EVcb33a75c854cf4,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004739,EV5007b9a0ea04b6,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000001798,EVfca1993612e5fe,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000004909,EVa64d3092e1ef4f,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000000232,EVc4b065d71e7b82,"bronze keeps 2 copies, silver 1 row"
+D1_EXACT_DUPLICATE,TXN0000007498,EVe33bd772c32891,"bronze keeps 2 copies, silver 1 row"
+D7_UNIT_CONFLICT,TXN8997837696,EV8484d1c121ffc9,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8160570937,EVb5d7f54b0cf405,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8365538017,EV71e88ded5bbf60,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8966423774,EVbcf5f2711942ce,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8965734770,EV51dc758435c3fe,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8419248860,EV46fc3578145a03,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8949388240,EV07bd2630fccd20,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8659851045,EVa06f63ba70b45a,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8154710001,EV90394233db6559,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8304371692,EVe737d88349da68,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8940811837,EVdedc12cbe02bc0,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8917302939,EV5b422b26624bfa,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8934931889,EVbcd6b07cd88f44,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8579820911,EV58325342a02935,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8437505878,EV728da6d37242ce,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8100219404,EV2e5e780915762f,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8324156031,EVd9821ebaf99fe5,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8244940938,EV91cf3e6ed10dd1,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8926029509,EV261268fd65c649,quarantine: UNIT_CONFLICT
+D7_UNIT_CONFLICT,TXN8324959367,EVec3ee742c301ac,quarantine: UNIT_CONFLICT
+D7_UNKNOWN_UNIT,TXN8105996107,EV1b45d3be47514c,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8679734329,EV072014208f82f7,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8566036717,EVe90f9512e9dc96,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8387887461,EV33340bed5f8f5a,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8870323272,EVb33cadf6428bb7,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8596610421,EV11c6044aa51055,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8294121405,EV59cddfd50fd3a1,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8179068563,EVffca60c0a56436,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8894296362,EV4bfe87db0b704c,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8709598657,EVa661eeb6a5d4af,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8190089749,EV4cf888ddf47c23,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8763669778,EVf6ad81e6e8dfe9,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8814498801,EV39ad8588b91184,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8858239870,EV9d805e07702529,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8794630459,EV48357c86af4e20,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8891152173,EV5d4e56ae8f8d73,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8252532840,EVa3047af8e8549d,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8581366188,EV773d749b4bc6a4,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8569028843,EV7aa927859ce8fa,quarantine: UNKNOWN_UNIT
+D7_UNKNOWN_UNIT,TXN8115672718,EV21bbd4a70135ce,quarantine: UNKNOWN_UNIT
+D11_NULL_WALLET,TXN8358176014,EVd90d21f086c584,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8783652663,EV1111f12223f6af,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8944819972,EVb79ebeaad85076,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8755683729,EV25d5a700ea068d,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8136221692,EVec7248f3613c55,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8652023030,EV9b0e868d8aa333,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8409889489,EVc80987df8b8eb4,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8653637367,EV44102515c48828,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8184222289,EV8325d05a216093,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8443861685,EV9e64489895642d,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8252012459,EVbd639557f3f348,quarantine: NULL_WALLET
+D11_NULL_WALLET,TXN8926461532,EV0f796ed44eaee1,quarantine: NULL_WALLET
+D11_NON_POSITIVE_AMOUNT,TXN8324523933,EV9e9ba5bc4ddfc9,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8874105237,EVc5a57ae8cf7837,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8466755778,EV574ece02f9f4e8,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8344162658,EVdbb7b50f592492,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8967905505,EV83f14f0dabf4e8,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8780884818,EVb7a0004db93fd2,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8961944794,EVab9967c5265f53,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8466632733,EV14eb52ac3265b0,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8740877521,EV695178276f0726,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8640699223,EVf942349a3bf238,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8976621832,EVf08e477706d32f,quarantine: NON_POSITIVE_AMOUNT
+D11_NON_POSITIVE_AMOUNT,TXN8792141739,EV3683521d092b2e,quarantine: NON_POSITIVE_AMOUNT
+D11_FUTURE_TIMESTAMP,TXN8379089976,EVbaab9a7129bde3,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8842176020,EVb33964220f6016,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8617617000,EVdcb5921d8bcda2,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8894639668,EVab17a5b7216c8d,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8151405269,EVb0d827f67205ea,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8744168017,EV551606f5401d38,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8669546362,EVeb32de5bc7ab81,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8519275938,EV4347abcf7fcdec,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8362538014,EVa6a79d851f0e97,quarantine: BAD_TIMESTAMP
+D11_FUTURE_TIMESTAMP,TXN8952171163,EVab6fc6c471c169,quarantine: BAD_TIMESTAMP
+D11_UNKNOWN_EVENT_TYPE,TXN8380792436,EVe1ff8ff4a842b6,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8819895737,EV3c5590f0bb6eb2,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8149925861,EV1524e626d3aedc,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8266916870,EV5300efa88875b5,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8922467010,EVfaac2b65003165,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8807256101,EV96409a8ae4e726,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8418504519,EV11eebd3a7b2628,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8586811260,EVd9e61b370dec5b,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8111743699,EV98ce5f233db9e4,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8348857094,EV7efb27626b1043,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8116268017,EV95a3ce61221bd3,quarantine: UNKNOWN_EVENT_TYPE
+D11_UNKNOWN_EVENT_TYPE,TXN8181949875,EV6001820252bd12,quarantine: UNKNOWN_EVENT_TYPE
+D11_REFUND_WITHOUT_REF,TXN8528083376,EVd6198cb2c9d80e,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8772210318,EV60771a4750938d,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8690814562,EVe3d06a9f325039,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8251510134,EVedd76f301f1be6,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8590651278,EV09c16ebeadd370,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8481282673,EV6216c47c1df5fa,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8422215469,EV6a05ac7be59abe,quarantine: REFUND_WITHOUT_REF
+D11_REFUND_WITHOUT_REF,TXN8343766893,EV00f936f9beac4d,quarantine: REFUND_WITHOUT_REF
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR
+D12_MALFORMED_JSON,,,quarantine: PARSE_ERROR

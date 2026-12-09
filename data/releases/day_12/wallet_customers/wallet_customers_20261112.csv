@@ -1,0 +1,6 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000297,Sushila Maya Rai,9829287557,,1994-05-27,FULL,Lalitpur,UPSERT,2026-11-11T14:19:04Z
+W000086,Sanjay Kumar Subedi,9862564729,sanjay.subedi263@yahoo.com,,MIN,Pokhara,UPSERT,2026-11-10T04:15:00Z
+W000351,Prakash Rai,+977-9765033738,prakash.rai915@outlook.com,1962-03-14,FULL,Bhaktapur,UPSERT,2026-11-12T14:37:03Z
+W000432,rita magar,9827604827,,2004-06-26,FULL,Butwal,UPSERT,2026-11-12T05:17:07Z
+W000171,Ramesh Bahadur Adhikari,9843009069,ramesh.adhikari77@outlook.com,,MIN,Kathmandu,UPSERT,2026-11-12T05:26:59Z

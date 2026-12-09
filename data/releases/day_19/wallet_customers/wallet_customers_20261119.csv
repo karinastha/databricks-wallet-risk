@@ -1,0 +1,4 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000389,Dipak Poudel,+977-9744404991,dipak.poudel586@gmail.com,,MIN,Bharatpur,UPSERT,2026-11-18T14:13:42Z
+W000246,Hari Khadka,9779814989554,hari.khadka948@outlook.com,1974-07-23,FULL,Kathmandu,UPSERT,2026-11-19T15:42:27Z
+W000406,Ramesh Bahadur KC,9779748659168,ramesh.kc753@gmail.com,1964-04-17,FULL,Bhaktapur,UPSERT,2026-11-19T07:50:41Z

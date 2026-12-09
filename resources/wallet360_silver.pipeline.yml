@@ -1,0 +1,16 @@
+# Silver: typing, quarantine, AUTO CDC (SCD1 transactions, SCD2 customers), refund linking.
+# root_path ../src is added to sys.path, so transformations can `from wallet360 import silver`.
+resources:
+  pipelines:
+    wallet360_silver:
+      name: wallet360_silver_${var.env}
+      catalog: ${var.catalog}
+      schema: ${var.silver_schema}
+      serverless: true
+      root_path: ../src
+      configuration:
+        catalog: ${var.catalog}
+        bronze_schema: ${var.bronze_schema}
+      libraries:
+        - glob:
+            include: ../src/transformations/silver/**

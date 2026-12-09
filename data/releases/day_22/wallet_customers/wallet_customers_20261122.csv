@@ -1,0 +1,5 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000009,sita pandey,9822090865,sita.pandey972@outlook.com,2004-04-12,FULL,Butwal,UPSERT,2026-11-21T05:55:30Z
+W000174,Laxmi Bhattarai,9854955645,laxmi.bhattarai677@hotmail.com,1986-07-06,FULL,Pokhara,UPSERT,2026-11-21T06:23:46Z
+W000227,Sarita Tamang,9852644347,sarita.tamang873@gmail.com,1975-08-10,FULL,Pokhara,UPSERT,2026-11-21T14:22:29Z
+W000388,BISHAL POUDEL,+977-9860847581,bishal.poudel515@yahoo.com,1982-09-19,FULL,Pokhara,UPSERT,2026-11-22T02:55:54Z

@@ -1,0 +1,7 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000201,prakash shrestha,9802453557,,2003-03-23,FULL,Nepalgunj,UPSERT,2026-11-27T01:38:40Z
+W000265,Rita Poudel,9819378994,rita.poudel483@yahoo.com,2004-09-06,FULL,Dharan,UPSERT,2026-11-27T01:59:06Z
+W000207,SUNITA LIMBU,9779742217531,sunita.limbu837@gmail.com,,MIN,Kathmandu,UPSERT,2026-11-27T10:51:39Z
+W000225,Ramesh Ghimire,+977-9804893511,ramesh.ghimire679@yahoo.com,,MIN,Bharatpur,UPSERT,2026-11-27T12:08:35Z
+W000231,GITA LIMBU,982-3602338,gita.limbu437@yahoo.com,,MIN,Bhaktapur,UPSERT,2026-11-27T11:01:43Z
+W000384,Roshan Joshi,+977-9864445763,roshan.joshi365@yahoo.com,1998-03-04,FULL,Pokhara,UPSERT,2026-11-27T09:34:36Z

@@ -1,0 +1,6 @@
+wallet_account_id,full_name,phone,email,dob,kyc_level,city,op,updated_at
+W000141,Hari Basnet,9824774152,hari.basnet618@gmail.com,,MIN,Kathmandu,UPSERT,2026-11-24T03:11:06Z
+W000122,bikash rai,9854204459,bikash.rai971@outlook.com,1972-06-23,FULL,Lalitpur,UPSERT,2026-11-25T11:53:52Z
+W000166,Gopal Magar,+977-9840107102,gopal.magar860@gmail.com,,MIN,Birgunj,DELETE,2026-11-25T06:15:00Z
+W000167,Krishna Rai,9760263935,krishna.rai654@hotmail.com,,MIN,Kathmandu,DELETE,2026-11-25T06:15:00Z
+W000331,Kamala Thapa,9779852976650,,,MIN,Kathmandu,DELETE,2026-11-25T06:15:00Z
