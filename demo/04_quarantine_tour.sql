@@ -1,7 +1,7 @@
 -- =====================================================================================
 -- DEMO 4 · Quarantine: bad rows are routed, never silently dropped   (~2 min)
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. What was rejected and why (primary reason; dq_failures keeps every failed rule)
 SELECT primary_reason, count(*) AS events

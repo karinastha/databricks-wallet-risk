@@ -138,11 +138,9 @@ Thresholds are illustrative, not regulatory, and live in `silver.risk_rule_confi
 ```bash
 git clone <your-repo-url> wallet_risk_360 && cd wallet_risk_360
 code .                                   # accept the recommended extensions
-python -m venv .venv
-source .venv/bin/activate                # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-python src/data_generator/generate.py --out data   # optional: data/ is already included (same seed = same data)
-pytest -q                                # 32 passed in ~1.5 min
+uv sync                                  # creates .venv, installs the project + dev group (pytest, pyspark)
+uv run python src/data_generator/generate.py --out data   # optional: data/ is already included (same seed = same data)
+uv run pytest -q                         # 32 passed in ~1.5 min
 ```
 
 The Testing panel in VS Code picks the tests up automatically (`.vscode/settings.json`).

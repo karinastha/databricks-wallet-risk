@@ -5,8 +5,8 @@ description = "Wallet Risk 360: fraud detection across linked identities on Data
 requires-python = ">=3.10"
 readme = "README.md"
 
-[project.optional-dependencies]
-# Local development and CI only. On Databricks the runtime already provides PySpark.
+[dependency-groups]
+# Local development and CI only (installed by `uv sync`). On Databricks the runtime already provides PySpark.
 dev = ["pytest>=8", "pyspark>=4.0,<4.2"]
 
 [build-system]
@@ -16,6 +16,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["wallet360*", "data_generator*"]
+
+[tool.uv]
+link-mode = "copy"   # cache and project can sit on different drives, where hardlinks fail
 
 [tool.ruff]
 line-length = 120

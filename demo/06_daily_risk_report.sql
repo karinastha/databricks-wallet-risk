@@ -1,7 +1,7 @@
 -- =====================================================================================
 -- DEMO 6 · The daily risk report and the score against planted ground truth   (~2 min)
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. The report the risk team reads every morning
 SELECT risk_date, rule_id, flagged_events, flagged_persons, flagged_amount_npr, total_txns, flag_rate,
@@ -18,9 +18,9 @@ FROM gold.person_risk_profile WHERE flag_count > 0 ORDER BY flag_count DESC, amo
 
 -- 4. Rules vs planted ground truth (the truth files are never read by the pipeline)
 WITH truth_person AS (
-  SELECT * FROM read_files('/Volumes/wallet360_dev/landing/files/staging/_truth/person_truth.csv', format => 'csv', header => true)),
+  SELECT * FROM read_files('/Volumes/workspace/landing/files/staging/_truth/person_truth.csv', format => 'csv', header => true)),
 expected AS (
-  SELECT * FROM read_files('/Volumes/wallet360_dev/landing/files/staging/_truth/expected_flags.csv', format => 'csv', header => true)),
+  SELECT * FROM read_files('/Volumes/workspace/landing/files/staging/_truth/expected_flags.csv', format => 'csv', header => true)),
 caught AS (
   SELECT DISTINCT f.rule_id, t.true_person_id FROM gold.risk_flags f
   JOIN silver.person_xref x ON x.person_id = f.person_id JOIN truth_person t ON t.source_key = x.source_key)

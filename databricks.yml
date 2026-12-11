@@ -39,18 +39,17 @@ targets:
     mode: development
     default: true
     workspace:
-      # Put your Free Edition workspace URL here (the address bar when you are logged in), e.g.
-      # host: https://dbc-1a2b3c4d-5e6f.cloud.databricks.com
-      host: https://REPLACE-WITH-YOUR-WORKSPACE.cloud.databricks.com
+      host: https://dbc-efeef7f7-6824.cloud.databricks.com
     variables:
-      catalog: wallet360_dev
+      # Free Edition does not allow CREATE CATALOG, so use the catalog every workspace already has
+      catalog: workspace
       env: dev
 
   prod:
     # Free Edition has one workspace, so "prod" is the same workspace with its own catalog.
     mode: production
     workspace:
-      host: https://REPLACE-WITH-YOUR-WORKSPACE.cloud.databricks.com
+      host: https://dbc-efeef7f7-6824.cloud.databricks.com
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: wallet360

@@ -4,6 +4,7 @@ On Databricks the same numbers are checked by src/notebooks/05_quality_checks.py
 """
 import csv
 import os
+import sys
 from collections import defaultdict
 from itertools import combinations
 
@@ -12,6 +13,13 @@ import pytest
 import local_lakehouse as L
 
 pytestmark = pytest.mark.e2e
+
+# Streaming file sources call Hadoop's native Windows library. Without winutils.exe/hadoop.dll Spark's JVM
+# dies and every later test fails, so skip this one there (it still runs on Linux/macOS and in CI).
+_HADOOP_HOME = os.environ.get("HADOOP_HOME") or os.environ.get("hadoop.home.dir") or ""
+_NO_WINUTILS = sys.platform == "win32" and not (
+    os.path.isfile(os.path.join(_HADOOP_HOME, "bin", "winutils.exe"))
+    and os.path.isfile(os.path.join(_HADOOP_HOME, "bin", "hadoop.dll")))
 
 
 def _truth(data_dir, name):
@@ -148,6 +156,7 @@ def test_late_events_change_an_earlier_day(spark, data_dir):
     assert day_total(31, "2026-11-10") > day_total(10, "2026-11-10")
 
 
+@pytest.mark.skipif(_NO_WINUTILS, reason="needs winutils.exe + hadoop.dll (set HADOOP_HOME) for Spark streaming on Windows")
 def test_watermark_drops_very_late_events_in_the_live_view(spark, data_dir, tmp_path):
     """Two streaming runs (days 1-12, then the rest): events > 2h behind the watermark are not counted live."""
     import glob

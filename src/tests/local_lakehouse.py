@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import glob
 import os
+import sys
 
 from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
@@ -106,6 +107,12 @@ def gold_layer(s: dict, idr: dict, cfg: dict | None = None) -> dict:
 
 
 def spark_session() -> SparkSession:
+    # Spark launches Python workers from PATH by default; on Windows that is often a different
+    # interpreter without pyspark ("Python worker failed to connect back"), so pin the current one.
+    os.environ["PYSPARK_PYTHON"] = sys.executable
+    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
     return (SparkSession.builder.master("local[2]").appName("wallet360-tests")
             .config("spark.sql.session.timeZone", "UTC").config("spark.sql.shuffle.partitions", "4")
-            .config("spark.ui.enabled", "false").config("spark.driver.memory", "3g").config("spark.sql.ansi.enabled", "true").getOrCreate())
+            .config("spark.ui.enabled", "false")
+            .config("spark.driver.memory", os.environ.get("WALLET360_SPARK_MEMORY", "3g"))
+            .config("spark.sql.ansi.enabled", "true").getOrCreate())

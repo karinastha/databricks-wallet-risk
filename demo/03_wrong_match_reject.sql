@@ -5,7 +5,7 @@
 -- Hari Prasad Shrestha. A MIN-KYC wallet has no date of birth, so nothing contradicts the match and it
 -- is auto-linked. The son now looks like he has 3 wallets -> false R05_MULTI_ACCOUNT flag.
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. The wrong cluster and its evidence
 SELECT x.source_key, r.raw_name, r.phone, r.email, r.dob, x.person_id, x.linked_by

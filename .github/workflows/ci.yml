@@ -21,10 +21,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
       - name: Install
-        run: pip install -e ".[dev]"
+        run: uv sync --locked
       - name: Run tests (catalog guard, normalisation, identity, end-to-end vs ground truth)
-        run: pytest -q
+        run: uv run pytest -q
 
   deploy-dev:
     name: Validate and deploy bundle to dev

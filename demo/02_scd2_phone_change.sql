@@ -6,7 +6,7 @@
 --   2. run the daily job again with release = next  (day 18 arrives: the phone change file)
 --   3. run the queries again   -> TWO versions, and the SIM-swap flag fires the same afternoon
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- A. SCD2 history of Sita Thapa's wallet (current version: __END_AT IS NULL)
 SELECT wallet_account_id, full_name, phone, kyc_level, __START_AT, __END_AT

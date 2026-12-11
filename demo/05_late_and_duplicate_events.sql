@@ -1,7 +1,7 @@
 -- =====================================================================================
 -- DEMO 5 · Late and duplicate events   (~2 min)
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. Bronze keeps every copy; silver keeps one row per transaction
 SELECT * FROM bronze.bronze_duplicate_events ORDER BY copies DESC LIMIT 5;

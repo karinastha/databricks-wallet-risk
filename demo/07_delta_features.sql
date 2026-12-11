@@ -1,7 +1,7 @@
 -- =====================================================================================
 -- DEMO 7 · Delta Lake features from bootcamp Day 1, on this project's tables   (~2 min)
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. Every change is a version in the transaction log
 DESCRIBE HISTORY silver.person_xref;

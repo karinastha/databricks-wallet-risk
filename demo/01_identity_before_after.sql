@@ -3,7 +3,7 @@
 -- Run in the SQL editor after the daily job has processed some days.
 -- Change the catalog if you deployed with another one (e.g. workspace).
 -- =====================================================================================
-USE CATALOG wallet360_dev;
+USE CATALOG workspace;
 
 -- 1. Before matching: how many source records do we have per system?
 SELECT source_system, count(*) AS records
