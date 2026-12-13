@@ -31,6 +31,15 @@ SELECT e.rule_id,
 FROM expected e LEFT JOIN caught c ON c.rule_id = e.rule_id AND c.true_person_id = e.true_person_id
 GROUP BY e.rule_id ORDER BY e.rule_id;
 
+-- 4b. The same score, kept in Databricks by 04_quality_checks after every run (also on the dashboard)
+SELECT rule_id, planted, caught, missed, false_positives, expected_false_positives, recall, precision,
+       days_released, is_final
+FROM gold.rule_performance ORDER BY rule_id;
+SELECT evaluated_at, rule_id, caught, planted FROM gold.rule_performance_history ORDER BY evaluated_at, rule_id;
+
+-- 4c. The flag-rate series the SQL alert watches ("flag rate jump", 07:30 Nepal time)
+SELECT * FROM gold.daily_flag_rate ORDER BY risk_date;
+
 -- 5. Tune a rule without code: thresholds are data owned by the risk team
 SELECT * FROM silver.risk_rule_config ORDER BY rule_id, param;
 -- UPDATE silver.risk_rule_config SET value = 8, updated_at = current_timestamp()

@@ -9,17 +9,32 @@ SILVER customer-side tables from the three identity sources plus bank links and 
 
 Phones, emails and citizenship numbers are normalised BEFORE CDC, so a value re-sent in another format
 ('+977-984...' vs '984...') does not open a fake SCD2 version.
+
+phone and citizenship_no carry a column MASK (wallet360/governance.py): the schema of each target is derived from
+the same cleaning code at definition time, with the mask added, so declared schema and data can never drift.
+Run the setup job once first: it creates the mask functions and the entitlement table.
 """
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
-from wallet360 import silver
+from wallet360 import governance, silver
 
 BRONZE = f"{spark.conf.get('catalog')}.{spark.conf.get('bronze_schema')}"
+MASK_FNS = f"{spark.conf.get('catalog')}.{spark.conf.get('silver_schema')}"   # where the mask functions live
 
 
 def _bronze(name):
     return spark.readStream.option("skipChangeCommits", "true").table(f"{BRONZE}.{name}")
+
+
+def _clean_shape(clean_fn, bronze_name):
+    """Schema only: the cleaning function applied to the (empty) bronze table, never executed."""
+    return clean_fn(spark.read.table(f"{BRONZE}.{bronze_name}").limit(0))
+
+
+def _scd2_schema(clean_fn, bronze_name):
+    shape = governance.scd2_target_schema(_clean_shape(clean_fn, bronze_name), ["op"], "updated_at")
+    return governance.ddl_with_masks(shape, MASK_FNS)
 
 
 # ---------------------------------------------------------------- wallet customers (SCD2)
@@ -35,7 +50,9 @@ def wallet_customers_clean_v():
 
 dp.create_streaming_table(
     name="dim_wallet_customer",
-    comment="SCD2 history per wallet. Current row: __END_AT IS NULL. A phone change opens a new version.",
+    comment="SCD2 history per wallet. Current row: __END_AT IS NULL. A phone change opens a new version. "
+            "phone is masked for users without an entry in silver.pii_entitlements.",
+    schema=_scd2_schema(silver.clean_wallet_customers, "wallet_customers"),
 )
 dp.create_auto_cdc_flow(
     target="dim_wallet_customer",
@@ -57,7 +74,9 @@ def bank_customers_clean_v():
     return silver.clean_bank_customers(_bronze("bank_customers"))
 
 
-dp.create_streaming_table(name="dim_bank_customer", comment="SCD2 history per bank CIF.")
+dp.create_streaming_table(name="dim_bank_customer",
+                          comment="SCD2 history per bank CIF. phone and citizenship_no are masked (pii_entitlements).",
+                          schema=_scd2_schema(silver.clean_bank_customers, "bank_customers"))
 dp.create_auto_cdc_flow(
     target="dim_bank_customer", source="bank_customers_clean_v", keys=["cif_id"], sequence_by="updated_at",
     apply_as_deletes=F.expr("op = 'DELETE'"), except_column_list=["op"], stored_as_scd_type=2,
@@ -73,7 +92,9 @@ def kyc_records_clean_v():
     return silver.clean_kyc_records(_bronze("kyc_records"))
 
 
-dp.create_streaming_table(name="kyc_record", comment="Latest agent KYC record per kyc_ref.")
+dp.create_streaming_table(
+    name="kyc_record", comment="Latest agent KYC record per kyc_ref. phone and citizenship_no are masked.",
+    schema=governance.ddl_with_masks(_clean_shape(silver.clean_kyc_records, "kyc_records").schema, MASK_FNS))
 dp.create_auto_cdc_flow(target="kyc_record", source="kyc_records_clean_v", keys=["kyc_ref"],
                         sequence_by=F.struct("verified_at", "ingested_at"), stored_as_scd_type=1)
 

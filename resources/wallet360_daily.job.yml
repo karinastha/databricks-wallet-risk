@@ -1,7 +1,10 @@
-# The daily run. Tasks run one after another, which also respects the Free Edition limits
-# (one active pipeline at a time, at most 5 concurrent job tasks).
+# The daily run. Pipelines run one after another (Free Edition: one active pipeline at a time); after silver two
+# notebook tasks run side by side (well under the 5 concurrent tasks allowed):
 #
-#   release_files -> bronze -> silver -> identity_resolution -> gold -> quality_checks
+#   release_files -> bronze -> silver -+-> identity_resolution -> gold -+-> quality_checks
+#                                      +-> wallet_txn_merge ------------+
+#
+# wallet_txn_merge rebuilds silver.wallet_txn with a hand-written MERGE; quality_checks compares it with AUTO CDC.
 #
 # Parameter "release": next (default, one day per run) | N (up to day N) | all
 resources:
@@ -37,6 +40,11 @@ resources:
             - task_key: silver
           notebook_task:
             notebook_path: ../src/notebooks/03_identity_resolution.py
+        - task_key: wallet_txn_merge
+          depends_on:
+            - task_key: silver
+          notebook_task:
+            notebook_path: ../src/notebooks/05_wallet_txn_merge.py
         - task_key: gold
           depends_on:
             - task_key: identity_resolution
@@ -45,5 +53,6 @@ resources:
         - task_key: quality_checks
           depends_on:
             - task_key: gold
+            - task_key: wallet_txn_merge
           notebook_task:
             notebook_path: ../src/notebooks/04_quality_checks.py

@@ -14,6 +14,7 @@
 # MAGIC 5. Connected components -> clusters; person_id kept stable across runs.
 # MAGIC 6. **MERGE** into `silver.person_xref` (only real changes are written; change data feed records them),
 # MAGIC    overwrite `person_master` (survivorship), `match_candidates`, `identity_records`; append the run log.
+# MAGIC 7. Re-attach the column masks on phone / citizenship_no of the overwritten tables (`silver.pii_entitlements`).
 
 # COMMAND ----------
 
@@ -29,7 +30,7 @@ from datetime import datetime, timezone
 
 sys.path.append(os.path.abspath(".."))
 from pyspark.sql import functions as F
-from wallet360 import identity
+from wallet360 import governance, identity
 
 run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6]
 
@@ -77,8 +78,18 @@ xref_changes = int(sum(v for k, v in m.items() if k.startswith("num_") and k != 
 # COMMAND ----------
 
 def overwrite(df, name, comment):
-    df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(f"{S}.{name}")
-    spark.sql(f"COMMENT ON TABLE {S}.{name} IS '{comment}'")
+    """Replace the table, then (re)attach column masks on its personal-data columns."""
+    table = f"{S}.{name}"
+    if spark.catalog.tableExists(table):          # drop old masks first, so the overwrite never trips over them
+        for c in governance.masked_columns(spark.table(table).schema):
+            try:
+                spark.sql(f"ALTER TABLE {table} ALTER COLUMN `{c}` DROP MASK")
+            except Exception:
+                pass  # no mask on this column yet
+    df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(table)
+    spark.sql(f"COMMENT ON TABLE {table} IS '{comment}'")
+    for stmt in governance.set_mask_statements(table, df.schema, S):
+        spark.sql(stmt)
 
 
 overwrite(out["records"].drop("name_tokens"), "identity_records",

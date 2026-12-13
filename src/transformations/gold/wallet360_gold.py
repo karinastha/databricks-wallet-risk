@@ -10,11 +10,13 @@ Two speeds, on purpose:
 
 Inputs written by the identity-resolution job task (not by a pipeline):
   silver.person_xref, silver.person_master, silver.risk_rule_config
+
+Personal data: fact_wallet_txn.wallet_phone and person_risk_profile.phone / citizenship_no carry a column MASK
+(wallet360/governance.py). Their declared schemas are derived from the same feature code at definition time.
 """
 from pyspark import pipelines as dp
-from pyspark.sql import functions as F
 
-from wallet360 import features, silver
+from wallet360 import features, governance, silver
 from wallet360.config import rule_config_from_rows
 
 SILVER = f"{spark.conf.get('catalog')}.{spark.conf.get('silver_schema')}"
@@ -25,6 +27,15 @@ def silver_table(name: str):
     return spark.read.table(f"{SILVER}.{name}")
 
 
+# Schemas with masks, derived (never executed) from the silver inputs: the declared schema cannot drift from the code.
+_FACT_SHAPE = features.build_fact(silver_table("wallet_txn"), silver_table("dim_wallet_customer"),
+                                  silver_table("person_xref"))
+_FLAGS_SHAPE = spark.createDataFrame([], "rule_id string, risk_date date, person_id string")
+FACT_SCHEMA = governance.ddl_with_masks(_FACT_SHAPE.schema, SILVER)
+PROFILE_SCHEMA = governance.ddl_with_masks(
+    features.person_risk_profile(silver_table("person_master"), _FACT_SHAPE, _FLAGS_SHAPE).schema, SILVER)
+
+
 def rule_config() -> dict:
     """Thresholds from silver.risk_rule_config (owned by the risk team), on top of the code defaults."""
     return rule_config_from_rows([r.asDict() for r in silver_table("risk_rule_config").collect()])
@@ -33,8 +44,9 @@ def rule_config() -> dict:
 @dp.materialized_view(
     name="fact_wallet_txn",
     comment="One row per transaction with the wallet version valid at transaction time (SCD2 point-in-time) "
-            "and the resolved person on both sides. risk_date is the Nepal calendar day.",
+            "and the resolved person on both sides. risk_date is the Nepal calendar day. wallet_phone is masked.",
     cluster_by=["risk_date", "person_key"],
+    schema=FACT_SCHEMA,
 )
 def fact_wallet_txn():
     return features.build_fact(silver_table("wallet_txn"), silver_table("dim_wallet_customer"),
@@ -72,22 +84,24 @@ def daily_risk_summary():
 
 
 @dp.materialized_view(
+    name="daily_flag_rate",
+    comment="Daily EVENT flag rate (R05, a standing condition, excluded) vs the mean of the previous 7 days. "
+            "is_jump = 1 when the rate jumps (thresholds in wallet360/config.py FLAG_RATE_ALERT). "
+            "Read by the SQL alert 'flag rate jump' and the dashboard.",
+)
+def daily_flag_rate():
+    return features.daily_flag_rate(spark.read.table("daily_risk_summary"))
+
+
+@dp.materialized_view(
     name="person_risk_profile",
-    comment="One row per resolved person: golden record, linked accounts, activity and the rules they hit.",
+    comment="One row per resolved person: golden record, linked accounts, activity and the rules they hit. "
+            "phone and citizenship_no are masked for users without an entry in silver.pii_entitlements.",
+    schema=PROFILE_SCHEMA,
 )
 def person_risk_profile():
-    fact = spark.read.table("fact_wallet_txn")
-    flags = spark.read.table("risk_flags")
-    activity = (fact.where("is_success").groupBy(F.col("person_key").alias("person_id"))
-                .agg(F.count("*").alias("txns_30d"), F.sum("amount_npr").alias("amount_30d_npr"),
-                     F.max("event_ts").alias("last_txn_ts")))
-    hits = (flags.groupBy("person_id")
-            .agg(F.sort_array(F.collect_set("rule_id")).alias("rules_hit"), F.count("*").alias("flag_count"),
-                 F.max("risk_date").alias("last_flag_date")))
-    return (silver_table("person_master").join(activity, "person_id", "left").join(hits, "person_id", "left")
-            .withColumn("flag_count", F.coalesce("flag_count", F.lit(0)))
-            .withColumn("risk_tier", F.when(F.col("flag_count") >= 2, "HIGH").when(F.col("flag_count") == 1, "WATCH")
-                        .otherwise("NORMAL")))
+    return features.person_risk_profile(silver_table("person_master"), spark.read.table("fact_wallet_txn"),
+                                        spark.read.table("risk_flags"))
 
 
 @dp.materialized_view(

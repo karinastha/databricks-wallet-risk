@@ -11,6 +11,7 @@ resources:
       configuration:
         catalog: ${var.catalog}
         bronze_schema: ${var.bronze_schema}
+        silver_schema: ${var.silver_schema}   # mask functions live here (governance)
       libraries:
         - glob:
             include: ../src/transformations/silver/**

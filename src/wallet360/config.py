@@ -46,3 +46,11 @@ def rule_config_from_rows(rows) -> dict:
     for row in rows:
         cfg.setdefault(row["rule_id"], {})[row["param"]] = float(row["value"])
     return cfg
+
+# Alert on the daily EVENT flag rate (gold.daily_flag_rate, SQL alert "flag rate jump"): fire when the day's rate is
+# at least `ratio` x the mean of the previous `baseline_days` days AND at least `min_delta` above it, on a day with
+# at least `min_txns` transactions. Both conditions: a ratio alone is noisy when the baseline is near zero.
+FLAG_RATE_ALERT = {"ratio": 3.0, "min_delta": 0.005, "baseline_days": 7, "min_txns": 100}
+
+# Columns holding personal data, and the Unity Catalog mask function applied to each (wallet360/governance.py).
+PII_MASKS = {"phone": "mask_phone", "wallet_phone": "mask_phone", "citizenship_no": "mask_citizenship"}

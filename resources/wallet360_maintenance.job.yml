@@ -1,0 +1,19 @@
+# On demand: OPTIMIZE / VACUUM benchmark on a throw-away copy of silver.wallet_txn.
+# Results go to gold.maintenance_benchmark and the dashboard's "Table maintenance" page.
+#   databricks bundle run wallet360_maintenance_benchmark
+resources:
+  jobs:
+    wallet360_maintenance_benchmark:
+      name: wallet360_maintenance_benchmark_${var.env}
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: copies
+          default: "40"
+        - name: files
+          default: "400"
+      tasks:
+        - task_key: optimize_vacuum_benchmark
+          notebook_task:
+            notebook_path: ../src/notebooks/06_optimize_vacuum_benchmark.py

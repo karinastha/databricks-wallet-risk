@@ -199,3 +199,105 @@ def test_watermark_drops_very_late_events_in_the_live_view(spark, data_dir, tmp_
     s = L.silver_layer(L.bronze(spark, data_dir))
     batch_count = nov10(s["wallet_txn"].where("status = 'SUCCESS' AND event_type = 'P2P_TRANSFER'"), "event_ts").count()
     assert 0 < live_count < batch_count
+
+
+# ----------------------------------------------------------------------------- rule_performance (gold)
+def _performance(spark, data_dir, flags, xref):
+    from wallet360 import evaluation
+    rd = lambda n: spark.read.option("header", True).csv(os.path.join(data_dir, "_truth", n))
+    return {r.rule_id: r for r in evaluation.rule_performance(flags, xref, rd("person_truth.csv"),
+                                                              rd("expected_flags.csv")).collect()}
+
+
+def test_rule_performance_table(spark, run, data_dir):
+    perf = _performance(spark, data_dir, run["g"]["flags"], run["idr"]["xref"])
+    assert len(perf) == 7
+    for rule, r in perf.items():
+        assert r.caught == r.planted > 0 and r.missed == 0 and r.recall == 1.0, rule
+        # the only false positive: the planted father/son wrong match on R05, before the analyst rejects it
+        assert r.false_positives == (1 if rule == "R05_MULTI_ACCOUNT" else 0), (rule, r.false_positives)
+        assert r.false_positives <= r.expected_false_positives
+    assert sum(r.planted for r in perf.values()) == 33
+    assert perf["R05_MULTI_ACCOUNT"].precision < 1.0 and perf["R01_VELOCITY_BURST"].precision == 1.0
+
+
+def test_rule_performance_after_the_analyst_rejects_the_wrong_match(spark, run, data_dir):
+    father_key = next(c["source_key"] for c in _truth(data_dir, "identity_cases.csv") if c["case"] == "WRONG_MATCH_DEMO")
+    edges = run["idr"]["edges"].where(f"left_key = '{father_key}' OR right_key = '{father_key}'")
+    idr2 = L.identity_layer(spark, run["s"], decisions=edges.selectExpr("left_key", "right_key", "'NOT_SAME' AS decision"),
+                            previous=run["idr"]["person_of"])
+    perf = _performance(spark, data_dir, L.gold_layer(run["s"], idr2)["flags"], idr2["xref"])
+    assert all(r.false_positives == 0 and r.caught == r.planted for r in perf.values())
+
+
+# ----------------------------------------------------------------------------- hand-written MERGE vs AUTO CDC
+def _merge_in_batches(s, order):
+    from wallet360 import merge_cdc
+    valid = s["valid"]
+    days = sorted(r.arrival_date for r in valid.select("arrival_date").distinct().collect())
+    batches = [days[i:i + 6] for i in range(0, len(days), 6)]          # ~6 arrival days per MERGE
+    if order == "reverse":
+        batches = batches[::-1]
+    target = None
+    for b in batches:
+        latest = merge_cdc.latest_per_key(valid.where(valid.arrival_date.isin(b)))
+        target = merge_cdc.apply_batch_local(target, latest).localCheckpoint(eager=True)
+    return target, latest
+
+
+@pytest.mark.parametrize("order", ["arrival", "reverse"])
+def test_hand_written_merge_equals_auto_cdc(run, order):
+    """Same table as AUTO CDC, whatever order the batches arrive in (the sequence guard does the work)."""
+    auto_cdc = run["s"]["wallet_txn"]
+    merged, _ = _merge_in_batches(run["s"], order)
+    merged = merged.select(*auto_cdc.columns)
+    assert merged.count() == auto_cdc.count()
+    assert merged.exceptAll(auto_cdc).count() == 0 and auto_cdc.exceptAll(merged).count() == 0
+
+
+def test_replaying_a_merge_batch_changes_nothing(run):
+    """A rerun after a failure between the MERGE and the high-water-mark update must be harmless."""
+    from wallet360 import merge_cdc
+    merged, last = _merge_in_batches(run["s"], "arrival")
+    again = merge_cdc.apply_batch_local(merged, last)
+    assert again.exceptAll(merged).count() == 0 and merged.exceptAll(again).count() == 0
+
+
+def test_merge_condition_direction(spark):
+    """An older event arriving later must NOT overwrite a newer state."""
+    from wallet360 import merge_cdc
+    cols = "txn_id string, status string, event_ts timestamp, status_rank int, ingested_at timestamp, " \
+           "source_file string, event_id string"
+    newer = spark.createDataFrame([("T1", "SUCCESS", None, 2, None, "f2", "e2")], cols) \
+        .selectExpr("txn_id", "status", "TIMESTAMP'2026-11-10 10:05:00' AS event_ts", "status_rank",
+                    "TIMESTAMP'2026-11-10 11:00:00' AS ingested_at", "source_file", "event_id")
+    older = newer.selectExpr("txn_id", "'INITIATED' AS status", "event_ts - INTERVAL 5 MINUTES AS event_ts",
+                             "1 AS status_rank", "ingested_at + INTERVAL 1 DAY AS ingested_at", "'f9' AS source_file",
+                             "'e1' AS event_id")
+    assert merge_cdc.apply_batch_local(newer, older).first().status == "SUCCESS"
+    assert merge_cdc.apply_batch_local(older, newer).first().status == "SUCCESS"
+
+
+# ----------------------------------------------------------------------------- flag-rate alert + profile
+def test_daily_flag_rate_for_the_alert(run):
+    fr = run["g"]["flag_rate"]
+    days = {r.risk_date: r for r in fr.collect()}
+    assert len(days) == run["g"]["summary"].select("risk_date").distinct().count()
+    first = min(days)
+    assert days[first].baseline_days == 0 and days[first].is_jump == 0      # no baseline, never an alert
+    summary = run["g"]["summary"]
+    for d, r in days.items():                                               # R05 (a standing condition) excluded
+        ev = summary.where(f"risk_date = DATE'{d}' AND rule_id <> 'R05_MULTI_ACCOUNT'").agg({"flagged_events": "sum"}).first()[0]
+        assert r.event_flags == ev
+        if r.is_jump:
+            assert r.flag_rate >= 3 * r.baseline_rate and r.baseline_days == 7 and r.total_txns >= 100
+
+
+def test_person_risk_profile_masked_schema(spark, run):
+    from wallet360 import governance
+    profile = run["g"]["profile"]
+    ddl = governance.ddl_with_masks(profile.schema, "cat.silver")
+    assert "`phone` string MASK cat.silver.mask_phone" in ddl and "`citizenship_no` string MASK" in ddl
+    fact_ddl = governance.ddl_with_masks(run["g"]["fact"].schema, "cat.silver")
+    assert "`wallet_phone` string MASK cat.silver.mask_phone" in fact_ddl
+    assert profile.where("flag_count > 0").count() > 0

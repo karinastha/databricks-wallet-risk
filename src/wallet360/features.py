@@ -11,7 +11,7 @@ from __future__ import annotations
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
-from wallet360.config import NEPAL_TZ, OUTGOING_TYPES, REFUND_GRACE_HOURS, RULE_SEVERITY
+from wallet360.config import FLAG_RATE_ALERT, NEPAL_TZ, OUTGOING_TYPES, REFUND_GRACE_HOURS, RULE_SEVERITY
 
 HOUR, DAY = 3600, 86400
 
@@ -260,3 +260,45 @@ def dq_daily_summary(quarantine: DataFrame, txn: DataFrame) -> DataFrame:
     late = (txn.where("is_late").groupBy("arrival_date").agg(F.count("*").alias("value"))
             .withColumn("metric", F.lit("LATE_TXNS_ARRIVED")).withColumn("category", F.lit("LATENESS")))
     return q.unionByName(late).select("arrival_date", "category", "metric", "value")
+
+
+def person_risk_profile(master: DataFrame, fact: DataFrame, flags: DataFrame) -> DataFrame:
+    """One row per resolved person: golden record, 30-day activity across all linked wallets, rules hit, tier."""
+    activity = (fact.where("is_success").groupBy(F.col("person_key").alias("person_id"))
+                .agg(F.count("*").alias("txns_30d"), F.sum("amount_npr").alias("amount_30d_npr"),
+                     F.max("event_ts").alias("last_txn_ts")))
+    hits = (flags.groupBy("person_id")
+            .agg(F.sort_array(F.collect_set("rule_id")).alias("rules_hit"), F.count("*").alias("flag_count"),
+                 F.max("risk_date").alias("last_flag_date")))
+    return (master.join(activity, "person_id", "left").join(hits, "person_id", "left")
+            .withColumn("flag_count", F.coalesce("flag_count", F.lit(0).cast("bigint")))
+            .withColumn("risk_tier", F.when(F.col("flag_count") >= 2, "HIGH").when(F.col("flag_count") == 1, "WATCH")
+                        .otherwise("NORMAL")))
+
+
+# Standing-condition rules: stamped on the as-of day, not events of that day, so excluded from the daily event rate.
+STATE_RULES = ["R05_MULTI_ACCOUNT"]
+
+
+def daily_flag_rate(summary: DataFrame, alert: dict = FLAG_RATE_ALERT) -> DataFrame:
+    """
+    Daily EVENT flag rate (state rules excluded) against the mean of the previous N days, and whether today is a
+    jump: rate >= ratio x baseline AND rate - baseline >= min_delta, with a full baseline window and enough volume.
+    One definition shared by the dashboard and the SQL alert (gold.daily_flag_rate).
+    """
+    n = int(alert["baseline_days"])
+    day = (summary.groupBy("risk_date")
+           .agg(F.sum(F.when(~F.col("rule_id").isin(STATE_RULES), F.col("flagged_events")).otherwise(0))
+                 .cast("bigint").alias("event_flags"),
+                F.max("total_txns").alias("total_txns")))
+    prev = Window.orderBy("risk_date").rowsBetween(-n, -1)
+    rated = (day.withColumn("flag_rate", (F.col("event_flags") / F.col("total_txns")).cast("double"))
+             .withColumn("baseline_rate", F.avg("flag_rate").over(prev))
+             .withColumn("baseline_days", F.count("*").over(prev)))
+    jump = ((F.col("baseline_days") >= n) & (F.col("total_txns") >= int(alert["min_txns"]))
+            & (F.col("flag_rate") >= F.lit(float(alert["ratio"])) * F.col("baseline_rate"))
+            & (F.col("flag_rate") - F.col("baseline_rate") >= F.lit(float(alert["min_delta"]))))
+    return (rated.withColumn("jump_ratio", F.round(F.col("flag_rate") / F.nullif(F.col("baseline_rate"), F.lit(0.0)), 2))
+            .withColumn("is_jump", F.coalesce(jump, F.lit(False)).cast("int"))
+            .select("risk_date", "event_flags", "total_txns", F.round("flag_rate", 5).alias("flag_rate"),
+                    F.round("baseline_rate", 5).alias("baseline_rate"), "baseline_days", "jump_ratio", "is_jump"))

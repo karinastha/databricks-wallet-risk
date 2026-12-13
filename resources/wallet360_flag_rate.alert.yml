@@ -1,0 +1,40 @@
+# SQL alert: the daily EVENT flag rate jumped.
+#
+# gold.daily_flag_rate (gold pipeline, logic in wallet360/features.py daily_flag_rate) compares each day's flag rate
+# with the mean of the previous 7 days. is_jump = 1 when the rate is >= 3x that baseline AND >= 0.5 percentage points
+# above it, on a day with >= 100 transactions (thresholds: wallet360/config.py FLAG_RATE_ALERT).
+# R05 multi-accounting is excluded: it is a standing condition stamped on the latest day, not that day's events,
+# and including it would fire the alert every morning.
+#
+# Evaluated at 07:30 Nepal time, an hour after the daily job starts. Triggers when the latest day's is_jump > 0.
+resources:
+  alerts:
+    wallet360_flag_rate_jump:
+      display_name: Wallet Risk 360 · flag rate jump (${var.env})
+      warehouse_id: ${var.warehouse_id}
+      query_text: |
+        SELECT risk_date, event_flags, total_txns, flag_rate, baseline_rate, jump_ratio, is_jump
+        FROM ${var.catalog}.${var.gold_schema}.daily_flag_rate
+        ORDER BY risk_date DESC
+        LIMIT 1
+      custom_summary: "Wallet Risk 360: fraud flag rate jumped on the latest report day"
+      custom_description: |
+        The event flag rate on the latest report day is at least 3x its 7-day baseline.
+        Open the Wallet Risk 360 dashboard (Risk overview) and gold.risk_flags for the evidence.
+      evaluation:
+        comparison_operator: GREATER_THAN
+        source:
+          name: is_jump
+          display: is_jump
+        threshold:
+          value:
+            double_value: 0
+        empty_result_state: OK            # before the first gold run there is nothing to alert on
+        notification:
+          notify_on_ok: true              # also tell the risk team when the rate is back to normal
+          subscriptions:
+            - user_email: ${workspace.current_user.userName}
+      schedule:
+        quartz_cron_schedule: "0 30 7 * * ?"
+        timezone_id: Asia/Kathmandu
+        pause_status: UNPAUSED

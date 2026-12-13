@@ -1,0 +1,1591 @@
+{
+  "datasets": [
+    {
+      "name": "ds_daily_rule",
+      "displayName": "Flags per day and rule",
+      "queryLines": [
+        "SELECT risk_date, rule_id, flagged_events, flagged_persons, flagged_amount_npr, total_txns,\n",
+        "       late_txns_included, quarantined_events_arrived\n",
+        "FROM daily_risk_summary\n",
+        "ORDER BY risk_date, rule_id\n"
+      ]
+    },
+    {
+      "name": "ds_flag_rate",
+      "displayName": "Daily event flag rate vs 7-day baseline",
+      "queryLines": [
+        "SELECT risk_date, event_flags, total_txns, flag_rate, baseline_rate, jump_ratio, is_jump,\n",
+        "       CASE WHEN is_jump = 1 THEN flag_rate END AS jump_day_rate\n",
+        "FROM daily_flag_rate\n",
+        "ORDER BY risk_date\n"
+      ]
+    },
+    {
+      "name": "ds_people",
+      "displayName": "Flagged people (phone and citizenship masked unless entitled)",
+      "queryLines": [
+        "SELECT person_id, full_name, phone, citizenship_no, n_wallets, kyc_level, txns_30d, amount_30d_npr,\n",
+        "       array_join(rules_hit, ', ') AS rules_hit, flag_count, risk_tier, last_flag_date\n",
+        "FROM person_risk_profile\n",
+        "WHERE flag_count > 0\n",
+        "ORDER BY flag_count DESC, amount_30d_npr DESC\n"
+      ]
+    },
+    {
+      "name": "ds_rejects",
+      "displayName": "Rejected (quarantined) rows by reason",
+      "queryLines": [
+        "SELECT arrival_date, metric AS reason, value AS rejected_rows\n",
+        "FROM dq_daily_summary\n",
+        "WHERE category = 'QUARANTINE_REASON'\n"
+      ]
+    },
+    {
+      "name": "ds_rule_perf",
+      "displayName": "Rule performance vs planted ground truth",
+      "queryLines": [
+        "SELECT rule_id, severity, planted, caught, missed, false_positives, expected_false_positives,\n",
+        "       near_misses_planted, near_misses_flagged, flagged_persons, flag_events, recall, precision,\n",
+        "       days_released, days_available, is_final, evaluated_at\n",
+        "FROM rule_performance\n",
+        "ORDER BY rule_id\n"
+      ]
+    },
+    {
+      "name": "ds_rule_perf_long",
+      "displayName": "Planted vs caught vs false positives",
+      "queryLines": [
+        "SELECT rule_id, outcome, persons\n",
+        "FROM (\n",
+        "  SELECT rule_id, stack(3, '1 Planted', planted, '2 Caught', caught, '3 False positive', false_positives)\n",
+        "         AS (outcome, persons)\n",
+        "  FROM rule_performance)\n",
+        "ORDER BY rule_id, outcome\n"
+      ]
+    },
+    {
+      "name": "ds_bench",
+      "displayName": "OPTIMIZE / VACUUM benchmark (latest run)",
+      "queryLines": [
+        "SELECT stage, stage_order, rows, num_files, size_mb, files_holding_wallet, lookup_ms_median, scan_ms_median,\n",
+        "       files_removed, note, run_id, run_at\n",
+        "FROM maintenance_benchmark\n",
+        "WHERE run_id = (SELECT max_by(run_id, run_at) FROM maintenance_benchmark)\n",
+        "ORDER BY stage_order\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "risk_overview",
+      "displayName": "Risk overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Wallet Risk 360 · daily fraud risk\n",
+                "\n",
+                "Fraud flags at the level of the **real person** (wallet, bank and KYC records linked by identity resolution). Days are Nepal calendar days; late events land on the day they happened. Phone and citizenship numbers are **masked** unless you are listed in `silver.pii_entitlements`."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-flags",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily_rule",
+                  "fields": [
+                    {
+                      "name": "sum(flagged_events)",
+                      "expression": "SUM(`flagged_events`)"
+                    },
+                    {
+                      "name": "daily(risk_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `risk_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(flagged_events)",
+                  "displayName": "Fraud flags",
+                  "format": {
+                    "type": "number",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "daily(risk_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Fraud flags",
+                "showDescription": true,
+                "description": "All rules, selected days"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-txns",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_flag_rate",
+                  "fields": [
+                    {
+                      "name": "sum(total_txns)",
+                      "expression": "SUM(`total_txns`)"
+                    },
+                    {
+                      "name": "daily(risk_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `risk_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_txns)",
+                  "displayName": "Successful transactions",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "daily(risk_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Successful transactions",
+                "showDescription": true,
+                "description": "Selected days"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-people",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_people",
+                  "fields": [
+                    {
+                      "name": "count(person_id)",
+                      "expression": "COUNT(`person_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(person_id)",
+                  "displayName": "People flagged",
+                  "format": {
+                    "type": "number",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "People flagged",
+                "showDescription": true,
+                "description": "Resolved persons with at least one flag (30 days)"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-rejected",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_rejects",
+                  "fields": [
+                    {
+                      "name": "sum(rejected_rows)",
+                      "expression": "SUM(`rejected_rows`)"
+                    },
+                    {
+                      "name": "daily(arrival_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `arrival_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(rejected_rows)",
+                  "displayName": "Rows rejected",
+                  "format": {
+                    "type": "number",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "daily(arrival_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rows rejected",
+                "showDescription": true,
+                "description": "Quarantined events, by arrival day"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "flags-per-day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily_rule",
+                  "fields": [
+                    {
+                      "name": "risk_date",
+                      "expression": "`risk_date`"
+                    },
+                    {
+                      "name": "sum(flagged_events)",
+                      "expression": "SUM(`flagged_events`)"
+                    },
+                    {
+                      "name": "rule_id",
+                      "expression": "`rule_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "risk_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Report day"
+                },
+                "y": {
+                  "fieldName": "sum(flagged_events)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Flags"
+                },
+                "color": {
+                  "fieldName": "rule_id",
+                  "displayName": "Rule",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "R01_VELOCITY_BURST",
+                        "color": "#56B4E9"
+                      },
+                      {
+                        "value": "R02_SIM_SWAP",
+                        "color": "#D55E00"
+                      },
+                      {
+                        "value": "R03_STRUCTURING",
+                        "color": "#E69F00"
+                      },
+                      {
+                        "value": "R04_REFUND_ABUSE",
+                        "color": "#CC79A7"
+                      },
+                      {
+                        "value": "R05_MULTI_ACCOUNT",
+                        "color": "#0072B2"
+                      },
+                      {
+                        "value": "R06_LIMIT_SPLITTING",
+                        "color": "#009E73"
+                      },
+                      {
+                        "value": "R07_MULE_FAN_IN",
+                        "color": "#7F3C8D"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Flags per day, by rule",
+                "showDescription": true,
+                "description": "R05 multi-accounting is a standing condition, stamped on the latest day"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "rejects-by-reason",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_rejects",
+                  "fields": [
+                    {
+                      "name": "reason",
+                      "expression": "`reason`"
+                    },
+                    {
+                      "name": "sum(rejected_rows)",
+                      "expression": "SUM(`rejected_rows`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(rejected_rows)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Rows"
+                },
+                "y": {
+                  "fieldName": "reason",
+                  "displayName": "Reason",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rejected rows by reason",
+                "showDescription": true,
+                "description": "silver.wallet_txn_quarantine, primary reason"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 5,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "flag-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_flag_rate",
+                  "fields": [
+                    {
+                      "name": "risk_date",
+                      "expression": "`risk_date`"
+                    },
+                    {
+                      "name": "flag_rate",
+                      "expression": "`flag_rate`"
+                    },
+                    {
+                      "name": "baseline_rate",
+                      "expression": "`baseline_rate`"
+                    },
+                    {
+                      "name": "jump_day_rate",
+                      "expression": "`jump_day_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "risk_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Report day"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "flag_rate",
+                      "displayName": "Event flag rate"
+                    },
+                    {
+                      "fieldName": "baseline_rate",
+                      "displayName": "Previous 7-day mean"
+                    },
+                    {
+                      "fieldName": "jump_day_rate",
+                      "displayName": "Jump (alert fires)"
+                    }
+                  ]
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Event flag rate vs 7-day baseline",
+                "showDescription": true,
+                "description": "R05 excluded. The SQL alert fires when the rate is >= 3x the baseline and >= 0.5 pp above it"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "top-risky-people",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_people",
+                  "fields": [
+                    {
+                      "name": "person_id",
+                      "expression": "`person_id`"
+                    },
+                    {
+                      "name": "full_name",
+                      "expression": "`full_name`"
+                    },
+                    {
+                      "name": "phone",
+                      "expression": "`phone`"
+                    },
+                    {
+                      "name": "citizenship_no",
+                      "expression": "`citizenship_no`"
+                    },
+                    {
+                      "name": "risk_tier",
+                      "expression": "`risk_tier`"
+                    },
+                    {
+                      "name": "rules_hit",
+                      "expression": "`rules_hit`"
+                    },
+                    {
+                      "name": "flag_count",
+                      "expression": "`flag_count`"
+                    },
+                    {
+                      "name": "n_wallets",
+                      "expression": "`n_wallets`"
+                    },
+                    {
+                      "name": "kyc_level",
+                      "expression": "`kyc_level`"
+                    },
+                    {
+                      "name": "txns_30d",
+                      "expression": "`txns_30d`"
+                    },
+                    {
+                      "name": "amount_30d_npr",
+                      "expression": "`amount_30d_npr`"
+                    },
+                    {
+                      "name": "last_flag_date",
+                      "expression": "`last_flag_date`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "person_id",
+                    "displayName": "Person"
+                  },
+                  {
+                    "fieldName": "full_name",
+                    "displayName": "Name"
+                  },
+                  {
+                    "fieldName": "phone",
+                    "displayName": "Phone (masked)"
+                  },
+                  {
+                    "fieldName": "citizenship_no",
+                    "displayName": "Citizenship no. (masked)"
+                  },
+                  {
+                    "fieldName": "risk_tier",
+                    "displayName": "Tier"
+                  },
+                  {
+                    "fieldName": "rules_hit",
+                    "displayName": "Rules hit"
+                  },
+                  {
+                    "fieldName": "flag_count",
+                    "displayName": "Flags",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "n_wallets",
+                    "displayName": "Wallets",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "kyc_level",
+                    "displayName": "KYC"
+                  },
+                  {
+                    "fieldName": "txns_30d",
+                    "displayName": "Txns 30d",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "amount_30d_npr",
+                    "displayName": "Amount 30d",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "NPR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "last_flag_date",
+                    "displayName": "Last flag"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top risky people",
+                "showDescription": true,
+                "description": "gold.person_risk_profile; most flags first"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "rule_performance",
+      "displayName": "Rule performance",
+      "layout": [
+        {
+          "widget": {
+            "name": "perf-header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Rule performance\n",
+                "\n",
+                "Every rule scored against the **planted ground truth** after each daily run (`gold.rule_performance`, written by `04_quality_checks`). Counted in people. While days are still being released (`is_final` = false), recall is below 100% by construction. The one tolerated false positive is the planted father/son wrong match on R05, which disappears when an analyst records NOT_SAME."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "planted-caught-fp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_rule_perf_long",
+                  "fields": [
+                    {
+                      "name": "rule_id",
+                      "expression": "`rule_id`"
+                    },
+                    {
+                      "name": "sum(persons)",
+                      "expression": "SUM(`persons`)"
+                    },
+                    {
+                      "name": "outcome",
+                      "expression": "`outcome`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "mark": {
+                "layout": "group"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "rule_id",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Rule"
+                },
+                "y": {
+                  "fieldName": "sum(persons)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "People"
+                },
+                "color": {
+                  "fieldName": "outcome",
+                  "displayName": "Outcome",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "1 Planted",
+                        "color": "#0072B2"
+                      },
+                      {
+                        "value": "2 Caught",
+                        "color": "#009E73"
+                      },
+                      {
+                        "value": "3 False positive",
+                        "color": "#D55E00"
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Planted vs caught vs false positives, per rule"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "rule-perf-table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_rule_perf",
+                  "fields": [
+                    {
+                      "name": "rule_id",
+                      "expression": "`rule_id`"
+                    },
+                    {
+                      "name": "severity",
+                      "expression": "`severity`"
+                    },
+                    {
+                      "name": "planted",
+                      "expression": "`planted`"
+                    },
+                    {
+                      "name": "caught",
+                      "expression": "`caught`"
+                    },
+                    {
+                      "name": "missed",
+                      "expression": "`missed`"
+                    },
+                    {
+                      "name": "false_positives",
+                      "expression": "`false_positives`"
+                    },
+                    {
+                      "name": "expected_false_positives",
+                      "expression": "`expected_false_positives`"
+                    },
+                    {
+                      "name": "near_misses_flagged",
+                      "expression": "`near_misses_flagged`"
+                    },
+                    {
+                      "name": "recall",
+                      "expression": "`recall`"
+                    },
+                    {
+                      "name": "precision",
+                      "expression": "`precision`"
+                    },
+                    {
+                      "name": "flag_events",
+                      "expression": "`flag_events`"
+                    },
+                    {
+                      "name": "days_released",
+                      "expression": "`days_released`"
+                    },
+                    {
+                      "name": "is_final",
+                      "expression": "`is_final`"
+                    },
+                    {
+                      "name": "evaluated_at",
+                      "expression": "`evaluated_at`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rule_id",
+                    "displayName": "Rule"
+                  },
+                  {
+                    "fieldName": "severity",
+                    "displayName": "Severity"
+                  },
+                  {
+                    "fieldName": "planted",
+                    "displayName": "Planted",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "caught",
+                    "displayName": "Caught",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "missed",
+                    "displayName": "Missed",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    },
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">"
+                          },
+                          "backgroundColor": {
+                            "hex": "#D55E00"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fieldName": "false_positives",
+                    "displayName": "False positives",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    },
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">"
+                          },
+                          "backgroundColor": {
+                            "hex": "#D55E00"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fieldName": "expected_false_positives",
+                    "displayName": "Tolerated FP (wrong match)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "near_misses_flagged",
+                    "displayName": "Near misses flagged",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "recall",
+                    "displayName": "Recall",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "precision",
+                    "displayName": "Precision",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "flag_events",
+                    "displayName": "Flag events",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "days_released",
+                    "displayName": "Days released",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "is_final",
+                    "displayName": "Final"
+                  },
+                  {
+                    "fieldName": "evaluated_at",
+                    "displayName": "Evaluated"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rule performance detail",
+                "showDescription": true,
+                "description": "Precision = share of flagged people that are planted fraud for that rule"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "table_maintenance",
+      "displayName": "Table maintenance",
+      "layout": [
+        {
+          "widget": {
+            "name": "maint-header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Table maintenance: OPTIMIZE and VACUUM\n",
+                "\n",
+                "Latest run of `06_optimize_vacuum_benchmark` (job `wallet360_maintenance_benchmark`): a multiplied copy of `silver.wallet_txn` written as hundreds of small files, then liquid clustering + `OPTIMIZE FULL`, then `VACUUM`. Median of several timed runs on serverless."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bench-files",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bench",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(num_files)",
+                      "expression": "SUM(`num_files`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Stage"
+                },
+                "y": {
+                  "fieldName": "sum(num_files)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Data files"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data files in the current table version"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bench-lookup",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bench",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(lookup_ms_median)",
+                      "expression": "SUM(`lookup_ms_median`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Stage"
+                },
+                "y": {
+                  "fieldName": "sum(lookup_ms_median)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Median ms"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Point lookup: one wallet (ms)",
+                "showDescription": true,
+                "description": "Data skipping needs few files and clustered rows"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bench-holding",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bench",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(files_holding_wallet)",
+                      "expression": "SUM(`files_holding_wallet`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Stage"
+                },
+                "y": {
+                  "fieldName": "sum(files_holding_wallet)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Files"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Files holding the lookup wallet's rows"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bench-table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bench",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "rows",
+                      "expression": "`rows`"
+                    },
+                    {
+                      "name": "num_files",
+                      "expression": "`num_files`"
+                    },
+                    {
+                      "name": "size_mb",
+                      "expression": "`size_mb`"
+                    },
+                    {
+                      "name": "files_holding_wallet",
+                      "expression": "`files_holding_wallet`"
+                    },
+                    {
+                      "name": "lookup_ms_median",
+                      "expression": "`lookup_ms_median`"
+                    },
+                    {
+                      "name": "scan_ms_median",
+                      "expression": "`scan_ms_median`"
+                    },
+                    {
+                      "name": "files_removed",
+                      "expression": "`files_removed`"
+                    },
+                    {
+                      "name": "note",
+                      "expression": "`note`"
+                    },
+                    {
+                      "name": "run_at",
+                      "expression": "`run_at`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "stage",
+                    "displayName": "Stage"
+                  },
+                  {
+                    "fieldName": "rows",
+                    "displayName": "Rows",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "num_files",
+                    "displayName": "Files",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "size_mb",
+                    "displayName": "Size (MB)"
+                  },
+                  {
+                    "fieldName": "files_holding_wallet",
+                    "displayName": "Files with wallet",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "lookup_ms_median",
+                    "displayName": "Lookup ms"
+                  },
+                  {
+                    "fieldName": "scan_ms_median",
+                    "displayName": "Full scan ms"
+                  },
+                  {
+                    "fieldName": "files_removed",
+                    "displayName": "Files vacuumed",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "note",
+                    "displayName": "Note"
+                  },
+                  {
+                    "fieldName": "run_at",
+                    "displayName": "Run at"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Benchmark detail"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "filters",
+      "displayName": "Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter-dates",
+            "queries": [
+              {
+                "name": "q_daily_rule",
+                "query": {
+                  "datasetName": "ds_daily_rule",
+                  "fields": [
+                    {
+                      "name": "risk_date",
+                      "expression": "`risk_date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_flag_rate",
+                "query": {
+                  "datasetName": "ds_flag_rate",
+                  "fields": [
+                    {
+                      "name": "risk_date",
+                      "expression": "`risk_date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_rejects",
+                "query": {
+                  "datasetName": "ds_rejects",
+                  "fields": [
+                    {
+                      "name": "arrival_date",
+                      "expression": "`arrival_date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "risk_date",
+                    "queryName": "q_daily_rule"
+                  },
+                  {
+                    "fieldName": "risk_date",
+                    "queryName": "q_flag_rate"
+                  },
+                  {
+                    "fieldName": "arrival_date",
+                    "queryName": "q_rejects"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Report day"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter-rule",
+            "queries": [
+              {
+                "name": "q_rule",
+                "query": {
+                  "datasetName": "ds_daily_rule",
+                  "fields": [
+                    {
+                      "name": "rule_id",
+                      "expression": "`rule_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "rule_id",
+                    "displayName": "Rule",
+                    "queryName": "q_rule"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rule"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F7F8FA",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "widgetBorderColor": {
+        "light": "#E4E7EB",
+        "dark": "#2A333B"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#0072B2",
+        "dark": "#56B4E9"
+      },
+      "visualizationColors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#D55E00",
+        "#56B4E9",
+        "#7F3C8D",
+        "#999999"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# AI/BI dashboard over the gold tables. Queries use bare / schema-relative names; catalog and schema come from
+# dataset_catalog / dataset_schema, so the same JSON works in dev (catalog workspace) and prod.
+#
+# embed_credentials: false -> every viewer's queries run as THEMSELVES, so the column masks on phone and
+# citizenship_no (silver.pii_entitlements) are evaluated per viewer. Embedding the publisher's credentials would
+# show every viewer the publisher's (unmasked) view.
+resources:
+  dashboards:
+    wallet360_risk_dashboard:
+      display_name: Wallet Risk 360 · daily fraud risk (${var.env})
+      file_path: ../src/dashboards/wallet360_risk.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.gold_schema}
+      embed_credentials: false

@@ -23,7 +23,11 @@ os.makedirs(incoming, exist_ok=True)
 spark.sql(f"TRUNCATE TABLE {catalog}.landing.release_log")
 for t in ["person_xref", "identity_run_log"] + ([] if keep_decisions else ["match_decisions"]):
     spark.sql(f"DELETE FROM {catalog}.silver.{t}")
-for t in ["person_master", "match_candidates", "identity_records"]:
+for t in ["person_master", "match_candidates", "identity_records",
+          "wallet_txn_merge", "wallet_txn_merge_state"]:   # the MERGE twin restarts from bronze with its state
     spark.sql(f"DROP TABLE IF EXISTS {catalog}.silver.{t}")
+for t in ["rule_performance", "rule_performance_history"]:
+    spark.sql(f"DROP TABLE IF EXISTS {catalog}.gold.{t}")
+# Kept on purpose: silver.pii_entitlements (access is not demo state), gold.maintenance_benchmark (past measurements)
 spark.sql(f"DROP VIEW IF EXISTS {catalog}.silver.match_review_queue")
 print("Reset done. Now full-refresh the three pipelines, then run the daily job.")

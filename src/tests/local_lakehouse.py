@@ -73,7 +73,7 @@ def _m(df: DataFrame) -> DataFrame:
 
 def silver_layer(b: dict) -> dict:
     typed = silver.type_wallet_events(b["wallet_events"])
-    valid = silver.valid_events(typed)
+    valid = _m(silver.valid_events(typed))   # bronze ingested_at is stored on Databricks: fix it once here too
     wallet_txn = scd1(valid, "txn_id", silver.TXN_SEQUENCE_COLUMNS).drop("dq_failures", "_rescued_data")
     wc = silver.clean_wallet_customers(b["wallet_customers"])
     bc = silver.clean_bank_customers(b["bank_customers"])
@@ -82,7 +82,7 @@ def silver_layer(b: dict) -> dict:
     kyc = scd1(silver.clean_kyc_records(b["kyc_records"]), "kyc_ref", ["verified_at", "ingested_at"])
     links = scd1(silver.clean_bank_links(b["bank_links"]), "link_id", ["updated_at", "ingested_at"])
     wallet_txn = _m(wallet_txn)
-    return {"typed": typed, "wallet_txn": wallet_txn, "quarantine": _m(silver.quarantined_events(typed)),
+    return {"typed": typed, "valid": valid, "wallet_txn": wallet_txn, "quarantine": _m(silver.quarantined_events(typed)),
             "dim_wallet_customer": _m(dim_wallet), "dim_bank_customer": _m(dim_bank), "kyc_record": _m(kyc),
             "bank_link": _m(links), "refund_link": _m(features.refund_link(wallet_txn))}
 
@@ -100,9 +100,11 @@ def gold_layer(s: dict, idr: dict, cfg: dict | None = None) -> dict:
     cfg = cfg or DEFAULT_RULE_CONFIG
     fact = _m(features.build_fact(s["wallet_txn"], s["dim_wallet_customer"], idr["xref"]))
     changes = features.phone_changes(s["dim_wallet_customer"])
-    flags = features.risk_flags(fact, s["refund_link"], idr["master"], changes, idr["xref"], cfg)
-    return {"fact": fact, "flags": flags, "velocity": features.customer_velocity(fact),
-            "summary": features.daily_risk_summary(fact, flags, s["quarantine"]),
+    flags = _m(features.risk_flags(fact, s["refund_link"], idr["master"], changes, idr["xref"], cfg))
+    summary = features.daily_risk_summary(fact, flags, s["quarantine"])
+    return {"fact": fact, "flags": flags, "velocity": features.customer_velocity(fact), "summary": summary,
+            "flag_rate": features.daily_flag_rate(summary),
+            "profile": features.person_risk_profile(idr["master"], fact, flags),
             "dq": features.dq_daily_summary(s["quarantine"], s["wallet_txn"])}
 
 

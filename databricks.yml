@@ -32,6 +32,10 @@ variables:
   env:
     description: Environment name, used in resource names
     default: dev
+  warehouse_id:
+    description: SQL warehouse for the dashboard and the alert (Free Edition has exactly one)
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 targets:
   dev:

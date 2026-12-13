@@ -26,9 +26,18 @@ Lakeflow Jobs, Unity Catalog, Asset Bundles and GitHub Actions. It follows the c
 | Identity pairwise precision / recall | 99.7% / 99.5% before any review; the only wrong link is the planted father/son case |
 | Unsure matches sent to the review queue | 6 pairs |
 | Planted fraud caught | **33 / 33 across 7 rules, no false positives** except the planted wrong match, which disappears after the analyst rejects it |
+| Hand-written MERGE vs AUTO CDC | identical `wallet_txn` (10,433 rows, every column), in arrival order **and** in reverse batch order |
+| Personal data | phone and citizenship numbers masked in every silver/gold table unless the viewer is in `silver.pii_entitlements` |
 
-Run `pytest -q` to reproduce (32 tests, about 1.5 minutes). On Databricks, `04_quality_checks` scores the
-pipeline against the same ground truth and fails the job if anything regresses.
+Run `pytest -q` to reproduce (46 tests, one skipped on Windows without `winutils`; a few minutes on a laptop).
+On Databricks, `04_quality_checks` scores the pipeline against the same ground truth after every run, writes the
+score to `gold.rule_performance` (planted vs caught vs false positives per rule, shown on the dashboard) and fails
+the job if anything regresses.
+
+**Dashboard** (`Wallet Risk 360 · daily fraud risk`, deployed by the bundle): flags per day by rule, event flag
+rate vs its 7-day baseline, top risky people (masked), rejected rows by reason, rule performance, and the
+OPTIMIZE / VACUUM benchmark. A SQL alert fires when the flag rate jumps.
+<!-- After deploying, add a screenshot: docs/img/dashboard.png -->
 
 ## 2. Architecture
 
@@ -39,10 +48,14 @@ flowchart LR
   S --> I[Identity resolution job task<br/>MERGE person_xref · person_master<br/>review queue + analyst decisions]
   I --> G[Gold<br/>point-in-time fact · velocity<br/>risk_flags R01-R07 · daily_risk_summary]
   B -->|watermark 2h| L[Gold live<br/>wallet_velocity_live]
+  B -->|hand-written MERGE| M[silver.wallet_txn_merge<br/>must equal AUTO CDC]
+  G --> Q[Quality checks<br/>gold.rule_performance]
+  G --> D[AI/BI dashboard<br/>+ SQL alert on flag rate]
+  E[(pii_entitlements)] -.->|column masks| S & G
 ```
 
-Daily job (strictly sequential, which also respects Free Edition limits):
-`release_files → bronze → silver → identity_resolution → gold → quality_checks`.
+Daily job (pipelines strictly one at a time, as Free Edition requires):
+`release_files → bronze → silver → (identity_resolution → gold) ∥ wallet_txn_merge → quality_checks`.
 Details: [docs/architecture.md](docs/architecture.md).
 
 ## 3. Repository structure
@@ -54,14 +67,20 @@ wallet_risk_360/
 │   ├── wallet360_bronze.pipeline.yml  # Lakeflow pipeline (serverless), root_path ../src
 │   ├── wallet360_silver.pipeline.yml
 │   ├── wallet360_gold.pipeline.yml
-│   ├── wallet360_setup.job.yml        # one-off: UC objects + data generation
-│   └── wallet360_daily.job.yml        # release -> bronze -> silver -> identity -> gold -> checks
+│   ├── wallet360_setup.job.yml        # one-off: UC objects, PII masks + entitlements, data generation
+│   ├── wallet360_daily.job.yml        # release -> bronze -> silver -> identity -> gold (+ MERGE twin) -> checks
+│   ├── wallet360_maintenance.job.yml  # on demand: OPTIMIZE / VACUUM benchmark
+│   ├── wallet360_risk.dashboard.yml   # AI/BI dashboard (src/dashboards/*.lvdash.json)
+│   └── wallet360_flag_rate.alert.yml  # SQL alert: flag rate jump
 ├── src/
 │   ├── wallet360/                     # shared logic, imported by pipelines, notebooks AND tests
 │   │   ├── config.py                  # unit contract, match weights, default rule thresholds
 │   │   ├── silver.py                  # typing, unit/timestamp normalisation, DQ rules, cleaning
 │   │   ├── identity.py                # standardise, block, score, cluster, stable IDs, survivorship
-│   │   └── features.py                # point-in-time fact, velocity, refund link, rules R01-R07, report
+│   │   ├── features.py                # point-in-time fact, velocity, refund link, rules R01-R07, report, flag rate
+│   │   ├── governance.py              # column masks + entitlement table (phone, citizenship_no)
+│   │   ├── merge_cdc.py               # the hand-written MERGE twin of the AUTO CDC flow
+│   │   └── evaluation.py              # rule_performance: planted vs caught vs false positives
 │   ├── transformations/               # pipeline source (one folder per pipeline)
 │   │   ├── bronze/wallet360_bronze.sql
 │   │   ├── silver/wallet_txn.py · customers.py · refund_link.py
@@ -71,12 +90,15 @@ wallet_risk_360/
 │   │   ├── 01_generate_data.py        # generator -> Volume staging/
 │   │   ├── 02_release_files.py        # simulate arrival: staging/day_NN -> incoming/
 │   │   ├── 03_identity_resolution.py  # resolve + MERGE person_xref, person_master, review queue
-│   │   ├── 04_quality_checks.py       # invariants + score against ground truth
+│   │   ├── 04_quality_checks.py       # invariants + score against ground truth -> gold.rule_performance
+│   │   ├── 05_wallet_txn_merge.py     # silver.wallet_txn rebuilt with MERGE + high-water mark
+│   │   ├── 06_optimize_vacuum_benchmark.py  # small files -> OPTIMIZE -> VACUUM, timed
 │   │   └── 99_reset.py                # replay the month from day 1
+│   ├── dashboards/wallet360_risk.lvdash.json  # dashboard definition (3 pages + filters)
 │   ├── data_generator/                # pure-stdlib synthetic data generator (+ Nepali name lists)
 │   └── tests/                         # pytest: units, local end-to-end vs ground truth, catalog guard
 ├── data/                              # generated dataset (31 day-batches + _truth/), reproducible
-├── demo/                              # 7 SQL demo scripts for the SQL editor
+├── demo/                              # 10 SQL demo scripts for the SQL editor
 ├── docs/                              # architecture, data contract, ADR log, interview notes
 ├── .github/workflows/ci.yml           # tests on every push; bundle validate/deploy when secrets exist
 ├── .vscode/                           # Databricks + Python extensions, pytest, notebook cell markers
@@ -184,7 +206,35 @@ The Testing panel in VS Code picks the tests up automatically (`.vscode/settings
    ```bash
    databricks bundle run wallet360_daily_risk --params release=all
    ```
-   After `all`, the quality-check task also scores the run against the ground truth.
+   After `all`, the quality-check task also checks every score against the ground truth (it writes
+   `gold.rule_performance` after every run).
+9. **Open the dashboard:** Dashboards → `[dev <you>] Wallet Risk 360 · daily fraud risk` (or
+   `databricks bundle summary` for the link). It is published without embedded credentials: each viewer's
+   queries run as themselves, so phone and citizenship numbers are masked unless they are entitled
+   (`demo/08_pii_masking.sql`). The alert `Wallet Risk 360 · flag rate jump` runs at 07:30 Nepal time and
+   e-mails you; open it under Alerts and click **Run** to evaluate it now.
+10. **OPTIMIZE / VACUUM numbers** (about 5 minutes, any time after the first load):
+   ```bash
+   databricks bundle run wallet360_maintenance_benchmark
+   ```
+   Results: dashboard page "Table maintenance" and `demo/10_optimize_vacuum.sql`. A run on Free Edition
+   serverless (12 Dec 2026, 284,360 rows = 40 copies of `wallet_txn` after day 21):
+
+   | Stage | Files | Size | Files holding wallet W000045 | Lookup (median) | Full scan (median) |
+   | --- | --- | --- | --- | --- | --- |
+   | 400 small files | 400 | 6.06 MB | 400 | 544 ms | 505 ms |
+   | `CLUSTER BY` + `OPTIMIZE FULL` (12 s) | 1 | 0.64 MB | 1 | 408 ms | 408 ms |
+   | `VACUUM` (0 h, throw-away table) | 1 | 0.64 MB | 1 | 416 ms | 390 ms |
+
+   400 → 1 file, 9.5× smaller on storage, and a lookup reads 1 file instead of 400. The time gain is modest
+   (about 25%) because the whole table is only a few MB: here fixed query overhead dominates, while at bank scale
+   the file count drives cost. VACUUM deleted the 400 old files, and time travel to the pre-OPTIMIZE version then
+   failed, which is the trade-off.
+
+**Upgrading an existing deployment** to this version: `databricks bundle deploy`, run `wallet360_setup` once
+(creates the entitlement table and mask functions), then full-refresh silver and gold once so their tables pick up
+the masked schemas (`databricks bundle run wallet360_silver --full-refresh-all`, same for gold), and run the daily
+job.
 
 **No CLI?** Workspace → Create → Git folder → paste your repo URL. Open `databricks.yml` in the workspace and
 use the bundle **Deploy** button, then run the jobs from Jobs & Pipelines.
@@ -217,6 +267,10 @@ push and deploys to dev when `DATABRICKS_HOST` and `DATABRICKS_TOKEN` repository
 | 5 | `demo/05_late_and_duplicate_events.sql` | bronze vs silver counts, out-of-order status, lateness histogram, a past day changing, live stream vs daily view |
 | 6 | `demo/06_daily_risk_report.sql` | the report, evidence per flag, highest-risk people, rules vs ground truth, tuning a threshold with no code change |
 | 7 | `demo/07_delta_features.sql` | history, time travel, RESTORE after a bad update, change data feed, OPTIMIZE, liquid clustering, a CHECK constraint |
+| 8 | `demo/08_pii_masking.sql` | entitlements, where masks are attached, revoke yourself → masked values, a time-limited phone-only grant |
+| 9 | `demo/09_merge_vs_auto_cdc.sql` | the same table from AUTO CDC and from a hand-written MERGE: identical rows, the high-water mark you own with MERGE |
+| 10 | `demo/10_optimize_vacuum.sql` | files, size, lookup/scan time and data skipping before and after OPTIMIZE and VACUUM |
+| – | the dashboard | flags per day, flag rate vs baseline (the alert), top risky people, rejected rows, rule performance |
 
 ## 8. Databricks topics covered (mapped to the bootcamp repo)
 
@@ -238,14 +292,20 @@ push and deploys to dev when `DATABRICKS_HOST` and `DATABRICKS_TOKEN` repository
 | Liquid clustering (`CLUSTER BY` / `cluster_by`) | Day 2/3 | bronze `wallet_events`, silver `wallet_txn`, gold `fact_wallet_txn` |
 | Delta CHECK constraint | Retail project slide | `silver.match_decisions` |
 | Entity resolution, survivorship, review queue, idempotent reruns | Customer 360 slide | `wallet360/identity.py` |
+| AI/BI dashboard + SQL alert as bundle resources | Retail project | `resources/wallet360_risk.dashboard.yml`, `resources/wallet360_flag_rate.alert.yml` |
+| Column masks, entitlement table (no groups on Free Edition) | Hospital project | `wallet360/governance.py`, `demo/08` |
+| Hand-written MERGE vs AUTO CDC, high-water mark, idempotent upsert | Day 2 / interview | `05_wallet_txn_merge.py`, ADR-016 |
+| OPTIMIZE / VACUUM / liquid clustering with measurements | Ride-hailing project | `06_optimize_vacuum_benchmark.py`, `demo/10` |
+| Model evaluation in a table (precision / recall per rule) | project slides | `wallet360/evaluation.py`, `gold.rule_performance` |
 
 ## 9. Free Edition notes
 
 - Serverless only, one active pipeline at a time, at most 5 concurrent job tasks, one 2X-Small SQL warehouse:
   the daily job runs its six tasks one after another and the dataset is sized accordingly (about 10k transactions).
 - Usage is subject to a fair-use quota; if you hit it, work resumes when the quota resets.
-- No account console, so no groups: governance extensions (row filters / column masks on phone and
-  citizenship numbers) need an entitlement table keyed on `current_user()`.
+- No account console, so no groups: the column masks on phone and citizenship numbers check an entitlement
+  table keyed on `current_user()` (`silver.pii_entitlements`, ADR-015).
+- One 2X-Small SQL warehouse serves the dashboard and the alert (looked up by name in `databricks.yml`).
 
 ## 10. Troubleshooting
 
@@ -257,6 +317,11 @@ push and deploys to dev when `DATABRICKS_HOST` and `DATABRICKS_TOKEN` repository
 | Gold fails with `person_master` not found | Run the full daily job: identity resolution creates it before gold runs. |
 | `bundle validate` complains about the host | Replace the placeholder host in both targets of `databricks.yml` with your workspace URL. |
 | Quality checks failed | Open the task output: the table lists every check with PASS/FAIL and details. |
+| `mask_phone` / `mask_citizenship` not found in a pipeline | Run `wallet360_setup` once (it creates the functions), then rerun. |
+| Phones appear as `*******567` in identity matching, flags disappear | The job owner lost their entitlement: re-run `wallet360_setup` (or the restore step in `demo/08`). |
+| Dashboard pages "Rule performance" / "Table maintenance" are empty | They read tables written by `04_quality_checks` and the benchmark job: run those once. |
+| `bundle validate` cannot find the warehouse | Change the `warehouse_id` lookup name in `databricks.yml` to your warehouse's name. |
+| "MERGE twin = AUTO CDC" check fails after a reset | Run `99_reset.py` (it drops `wallet_txn_merge` and its state) before full-refreshing bronze. |
 | `wallet_velocity_live` rejects `dropDuplicatesWithinWatermark` | Your pipeline channel is older; in `features.live_p2p_velocity` use `.dropDuplicates(["txn_id", "event_ts"])` after the watermark instead. |
 
 ## 11. Interview preparation

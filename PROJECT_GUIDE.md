@@ -898,8 +898,15 @@ demo 3 → `release=all` → demos 5 (live vs daily), 6, 7.
 | silver | `person_xref` (CDF on), `identity_run_log` | 00_setup + 03_identity | Delta tables |
 | silver | `identity_records`, `match_candidates`, `person_master` | 03_identity (overwrite) | Delta tables |
 | silver | `match_review_queue` | 03_identity | view |
-| gold | `fact_wallet_txn`, `customer_velocity`, `risk_flags`, `daily_risk_summary`, `person_risk_profile`, `dq_daily_summary` | gold pipeline | MVs |
+| silver | `pii_entitlements`, functions `mask_phone`, `mask_citizenship`, `has_pii_access` | 00_setup (edited by people) | Delta table + SQL UDFs |
+| silver | `wallet_txn_merge`, `wallet_txn_merge_state` | 05_wallet_txn_merge (MERGE twin of `wallet_txn`) | Delta tables |
+| gold | `fact_wallet_txn`, `customer_velocity`, `risk_flags`, `daily_risk_summary`, `daily_flag_rate`, `person_risk_profile`, `dq_daily_summary` | gold pipeline | MVs |
 | gold | `wallet_velocity_live` | gold pipeline | streaming table |
+| gold | `rule_performance`, `rule_performance_history` | 04_quality_checks | Delta tables |
+| gold | `maintenance_benchmark` (+ throw-away `bench_wallet_txn`) | 06_optimize_vacuum_benchmark | Delta tables |
+
+Masked columns (ADR-015): `phone`, `wallet_phone`, `citizenship_no` wherever they appear in silver and gold.
+Dashboard and alert: `resources/wallet360_risk.dashboard.yml`, `resources/wallet360_flag_rate.alert.yml`.
 
 ---
 

@@ -13,6 +13,7 @@
 # MAGIC | `silver.match_decisions` | analyst SAME / NOT_SAME decisions for identity matches |
 # MAGIC | `silver.person_xref` | source record -> person_id (MERGE target, change data feed on) |
 # MAGIC | `silver.identity_run_log` | one row per identity-resolution run |
+# MAGIC | `silver.pii_entitlements` + `mask_phone` / `mask_citizenship` | who may see raw phone / citizenship numbers (column masks) |
 # MAGIC
 # MAGIC **Free Edition:** if `CREATE CATALOG` is not allowed in your workspace, set the bundle variable
 # MAGIC `catalog` to `workspace` (the catalog every Free Edition workspace already has).
@@ -26,6 +27,7 @@ import os
 import sys
 
 sys.path.append(os.path.abspath(".."))  # makes src/wallet360 importable
+from wallet360 import governance
 from wallet360.config import DEFAULT_RULE_CONFIG
 
 # COMMAND ----------
@@ -96,5 +98,28 @@ CREATE TABLE IF NOT EXISTS {catalog}.silver.identity_run_log (
   auto_matches INT, review_pairs_open INT, decisions_applied INT, xref_changes INT
 ) COMMENT 'One row per identity-resolution run'
 """)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Personal data: entitlement table + column-mask functions
+# MAGIC Free Edition has no groups, so "who may see raw phone and citizenship numbers" is a table. The mask functions
+# MAGIC look `current_user()` up in it. The user running setup (= the pipeline and job owner) is entitled, because
+# MAGIC identity matching and the SIM-swap rule need raw values. Masks are attached by the pipelines (table schema)
+# MAGIC and by `03_identity_resolution` (ALTER TABLE ... SET MASK). Demo: `demo/08_pii_masking.sql`.
+
+# COMMAND ----------
+
+fs = f"{catalog}.silver"
+for stmt in governance.setup_statements(fs):
+    spark.sql(stmt)
+try:
+    spark.sql(governance.constraint_statement(fs))
+except Exception:
+    pass  # constraint already exists
+spark.sql(governance.seed_owner_statement(fs))
+display(spark.table(f"{fs}.pii_entitlements"))
+
+# COMMAND ----------
 
 display(spark.sql(f"SHOW TABLES IN {catalog}.silver"))
